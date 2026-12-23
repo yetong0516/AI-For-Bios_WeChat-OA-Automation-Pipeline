@@ -1,0 +1,41 @@
+{
+  "format_contract": "biospark-newspic-2026-09",
+  "title": "真实序列数据变成搜索入口",
+  "section": "前沿科创",
+  "date": "2026-09-11",
+  "source_url": "https://example.org/paper",
+  "hashtags": ["#AI4Science", "#BioSpark"],
+  "content": "研究团队公布了一组可核验的序列检索结果，公开数据覆盖多个样本与物种。这项工作补上了模型回查真实观测证据的检索层，但还没有证明能直接改变临床结局。目前更适合把它理解成研究基础设施。\n\n原文：https://example.org/paper\n\n#AI4Science #BioSpark",
+  "need_open_comment": 1,
+  "only_fans_can_comment": 0,
+  "cards": [
+    {
+      "role": "cover",
+      "image": "images/figures/fig-1.png",
+      "headline": "真实序列数据\n变成搜索入口",
+      "kicker": "NATURE · DATA SEARCH",
+      "credit": "作者 · 期刊 · Fig.1",
+      "focal_point": {"x": 0.5, "y": 0.5}
+    },
+    {
+      "role": "evidence",
+      "image": "images/figures/fig-2.png",
+      "image_fit": "contain",
+      "headline": "它索引了什么",
+      "stat": "140+ TB",
+      "stat_label": "公开单细胞原始数据",
+      "note": "数据覆盖多个样本与物种。",
+      "credit": "作者 · 期刊 · Fig.2",
+      "focal_point": {"x": 0.5, "y": 0.5}
+    },
+    {
+      "role": "boundary",
+      "image": "images/figures/fig-3.png",
+      "headline": "更像检索层\n不是临床按钮",
+      "claim": "能回查公共数据中的真实序列记录。",
+      "limit": "没证明能直接改善诊断或患者结局。",
+      "credit": "作者 · 期刊 · Fig.3",
+      "focal_point": {"x": 0.5, "y": 0.5}
+    }
+  ]
+}

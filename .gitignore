@@ -7,8 +7,11 @@ secrets/*
 # 运行台账与内部记录（含审核日志、选题历史、交接笔记）
 state/review_log.md
 state/topic_history.jsonl
+state/editorial_feedback.jsonl
 state/candidates/
 state/*.tmp
+state/collaboration/
+state/author_migration_*.json
 STATUS.md
 
 # 运行产物

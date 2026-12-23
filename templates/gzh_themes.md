@@ -1,6 +1,6 @@
 # 公众号板块与主题（gzh_themes）
 
-公众号分三个固定板块，每个板块固定一个主题色。正文/封面统一用「青绿 aqua」基准色
+公众号分四个固定板块，每个板块固定一个主题色。正文/封面统一用「青绿 aqua」基准色
 书写，发布前用 [`scripts/gzh_theme.py`](../scripts/gzh_theme.py) 按板块切换主色。
 中性色（标题 `#1a1a1a`、正文 `#333`、灰阶、封面黑色渐变）三套通用、不随主题变。
 
@@ -51,7 +51,7 @@ python3 scripts/screenshot_cards.py drafts/<date>_<slug>/cover_gzh.html \
 > - 选题前先核实见刊状态（看主源 URL 域名、DOI、期刊名）；查不到正式见刊记录就**不选进顶刊精读**。
 >
 > **硬要求（用户既定，务必满足）：**
-> 0. **前言必须点明"发表在哪本期刊"并放一张论文首页截图**（见刊佐证，用户既定）：正文最前面（板块标签之后、编者按附近）放一行发表信息——刊名 + 卷期/页码 + 见刊日期（如"发表于 Nature Medicine · 2025-06-06 · Vol.31, 2691–2702"），并配一张**期刊官网论文首页截图**（含刊头 masthead + 标题 + 作者 + 卷期行）。截图用 playwright 抓期刊页顶部：
+> 0. **前言必须点明"发表在哪本期刊"并放一张论文首页截图**（见刊佐证，用户既定）：正文最前面（板块标签与开头观点框之后）放一行发表信息——刊名 + 卷期/页码 + 见刊日期（如"发表于 Nature Medicine · 2025-06-06 · Vol.31, 2691–2702"），并配一张**期刊官网论文首页截图**（含刊头 masthead + 标题 + 作者 + 卷期行）。截图用 playwright 抓期刊页顶部：
 >    ```python
 >    # playwright chromium goto 期刊article URL → 截 masthead~citation 区域 → 存 images/figures/fig-N.jpg
 >    ```
@@ -59,7 +59,7 @@ python3 scripts/screenshot_cards.py drafts/<date>_<slug>/cover_gzh.html \
 > 1. **先介绍文章背后的团队资料和履历**——通讯/一作是谁、单位、课题组研究主线与代表作、成员背景履历，放在最前面写扎实，这是第 1 节的重点，不能一笔带过；再往下走技术路线。
 > 2. 顺序：团队背景与履历 → 技术路线 / 主要方法 → 创新点 → 结果与讨论呈现。
 > 3. **图文结合**：必须配图，不能纯文字。
-> 4. **图片高度清晰**：高分辨率，优先下原图大图（论文原图用 scripts/fetch_openfig.py 从 bioRxiv 抓），糊图不用、必要时放大修复。
+> 4. **图片高度清晰**：高分辨率，优先下原图大图（论文原图可用 scripts/fetch_openfig.py 从开放版本下载原始字节）；糊图和放大后的缩略图不用。
 > 5. **内容来源完全真实**：所有事实、人名、履历、数字、引语都出自真实文献或相关新闻，绝不编造；查不到就诚实写"未见/未查到"。
 
 面向研究者（含博士生），顶刊精读**不走"科普5段"那套**，用学术精读骨架，分节标题固定为：
@@ -79,11 +79,11 @@ python3 scripts/screenshot_cards.py drafts/<date>_<slug>/cover_gzh.html \
 
 配图：**优先"论文原图 + 自制解读图"混搭**——原图给可信度，自制图给易懂。
 论文原图从**开放预印本(bioRxiv)**取（可署名转载）；正刊图有付费墙+版权，不用。
-bioRxiv 有 Cloudflare 拦 curl，用 [`scripts/fetch_openfig.py`](../scripts/fetch_openfig.py) 过验证抓图：
+如开放论文页提供原图链接，用 [`scripts/fetch_openfig.py`](../scripts/fetch_openfig.py) 下载原始字节：
 ```bash
 python3 scripts/fetch_openfig.py <bioRxiv .full页URL> drafts/<slug>/rawfigs 9
 ```
-抓到 F1/F2… 后挑有代表性的 resize 进 images/figures/，图注注明"论文原图（bioRxiv 预印本）"。
+抓到 F1/F2… 后挑有代表性的复制进 images/figures/，图注注明开放版本与授权。
 
 **调研指引：**
 - **课题组脉络**：从论文 Intro 里作者**自引的前作**入手（顶刊引言通常会交代自己这条线做到哪）；

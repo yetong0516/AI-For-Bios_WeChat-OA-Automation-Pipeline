@@ -1,0 +1,93 @@
+{
+  "date": "2026-08-30",
+  "candidates": [
+    {
+      "id": "earth-deep-ai",
+      "topic": "AI 重读 35 年地震数据，定位地球深部高散射区域",
+      "one_sentence_result": "中科院团队用深度学习处理超过 200 万条地震波形，识别 174929 条 PKP 前驱信号并标出 6 个值得进一步研究的高潜力散射区。",
+      "story_archetype": "buried_data",
+      "scientific_importance": 8.6,
+      "primary_source_verified": true,
+      "validation_level": "retrospective",
+      "domestic_coverage": "none",
+      "china_lag_checked_at": "2026-08-30T09:30:00+08:00",
+      "scores": {
+        "concrete_result": 2,
+        "audience_theme": 2,
+        "number_contrast": 2,
+        "authority": 2,
+        "capability_crossing": 1,
+        "real_world_validation": 1,
+        "china_lag": 2,
+        "five_second_clarity": 2
+      },
+      "score_reasons": {
+        "concrete_result": "有明确的真实数据结果和候选区域",
+        "audience_theme": "地球深部无需教育市场",
+        "number_contrast": "35 年、200 万条和 17.5 万条形成强数字钩子",
+        "authority": "中科院团队与同行评议期刊",
+        "capability_crossing": "AI 规模化完成过去依赖人工筛选的任务",
+        "real_world_validation": "真实历史地震记录的回顾性分析",
+        "china_lag": "反查时未发现中文头部媒体集中报道",
+        "five_second_clarity": "AI 重读旧地震数据并找到过去漏掉的信号"
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "claim": "论文方法、数据规模、信号数量和高潜力散射区域",
+          "url": "https://doi.org/example-primary-paper",
+          "source_type": "paper",
+          "verified": true
+        },
+        {
+          "id": "E2",
+          "claim": "海外大众科学传播已经启动",
+          "url": "https://example.com/science-news",
+          "source_type": "news",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "new-architecture",
+      "topic": "一种新的 AI4S 模型架构",
+      "one_sentence_result": "新架构在同一 benchmark 上提高 11%，尚无真实实验验证。",
+      "story_archetype": "authority_first",
+      "scientific_importance": 8.9,
+      "primary_source_verified": true,
+      "validation_level": "benchmark",
+      "domestic_coverage": "sparse",
+      "china_lag_checked_at": "2026-08-30T09:45:00+08:00",
+      "scores": {
+        "concrete_result": 1,
+        "audience_theme": 0,
+        "number_contrast": 1,
+        "authority": 1,
+        "capability_crossing": 0,
+        "real_world_validation": 0,
+        "china_lag": 1,
+        "five_second_clarity": 0
+      },
+      "score_reasons": {
+        "concrete_result": "只有性能提升",
+        "audience_theme": "需要领域背景",
+        "number_contrast": "11% 是明确数字但不是数量级反差",
+        "authority": "重要领域团队",
+        "capability_crossing": "没有新能力",
+        "real_world_validation": "仅 benchmark",
+        "china_lag": "已有少量中文报道",
+        "five_second_clarity": "一句话仍只能描述为新架构"
+      },
+      "evidence": [
+        {
+          "id": "E3",
+          "claim": "benchmark 提升 11%",
+          "url": "https://arxiv.org/abs/example",
+          "source_type": "preprint",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}
+

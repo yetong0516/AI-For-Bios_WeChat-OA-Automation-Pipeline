@@ -1,0 +1,84 @@
+{
+  "format_contract": "biospark-newspic-2026-09",
+  "brand": "AI For Bios",
+  "section": "线下活动",
+  "author": "YeYe",
+  "source_url": "https://example.org/event/1",
+  "title": "国内AI4S线下活动日历｜速览和专题示例",
+  "date": "2026-12-17",
+  "cards": [
+    {
+      "role": "cover",
+      "headline": "国内 AI4S 线下活动\n2 场专题 · 1 场速览",
+      "kicker": "日程示例 · 12 月 18–20 日",
+      "dek": "示例稿，请换成真实资料",
+      "image": "images/figures/fig-01.jpg",
+      "credit": "图1｜示例校园照片",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "role": "schedule",
+      "image": "images/figures/fig-02.jpg",
+      "credit": "图2｜示例会场照片",
+      "listings": [
+        {
+          "start": "2026-12-18",
+          "city": "示例城",
+          "short": "讲座简题",
+          "speaker": "示例主讲人",
+          "slot": "15:30",
+          "where": "示例楼报告厅",
+          "url": "https://example.org/quick",
+          "image": "images/figures/speaker.jpg"
+        }
+      ]
+    },
+    {
+      "role": "event",
+      "headline": "活动主题示例1",
+      "short": "报告简题1",
+      "organizer": "示例大学学术论坛",
+      "speaker": "示例嘉宾甲、示例嘉宾乙",
+      "speaker_role": "嘉宾",
+      "start": "2026-12-19",
+      "time": "14:00–15:00",
+      "city": "示例城1",
+      "venue": "示例大学一号楼报告厅",
+      "summary": "用一两句话介绍嘉宾会讲的研究问题和具体案例。",
+      "access": "校外听众请先确认入校方式。",
+      "url": "https://example.org/event/1",
+      "image": "images/figures/fig-03.jpg",
+      "credit": "图3｜示例会场照片",
+      "layout": "forum"
+    },
+    {
+      "role": "event",
+      "headline": "活动主题示例2",
+      "short": "报告简题2",
+      "organizer": "示例大学学术论坛",
+      "speaker": "示例嘉宾甲、示例嘉宾乙",
+      "speaker_role": "嘉宾",
+      "start": "2026-12-20",
+      "time": "14:00–15:00",
+      "city": "示例城2",
+      "venue": "示例大学一号楼报告厅",
+      "summary": "用一两句话介绍嘉宾会讲的研究问题和具体案例。",
+      "access": "校外听众请先确认入校方式。",
+      "url": "https://example.org/event/2",
+      "image": "images/figures/fig-04.jpg",
+      "credit": "图4｜示例会场照片",
+      "layout": "forum"
+    }
+  ],
+  "hashtags": [
+    "#AI4S",
+    "#线下活动",
+    "#学术日历"
+  ],
+  "content": "本文件仅用于说明线下活动日历的输入格式。制作前请按实际场次填入主办方通知，核实报告时间、具体会场、嘉宾、主题和入场条件。第二张为讲座扫码速览，此后各页介绍不同的活动。人物照片和所有二维码都应与当前活动逐一对应。\n\n整理 YeYe\n示例 https://example.org/event/1\n\n#AI4S #线下活动 #学术日历",
+  "need_open_comment": 1,
+  "only_fans_can_comment": 0
+}

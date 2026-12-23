@@ -1,0 +1,102 @@
+/* AI For Bios · 线下活动日历，1080 × 1440 */
+.events {
+  --ink:#112645; --blue:#284cc7; --quiet:#445777; --line:#c2cce0;
+  --paper:#f5f7fc; --yellow:#ffdd80; font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.events .multi-shade {
+  background:linear-gradient(180deg,rgba(6,20,52,.9),rgba(6,23,58,.78) 27%,rgba(5,25,52,.25) 52%,rgba(4,18,40,.05) 73%,rgba(6,20,45,.74));
+}
+.events .multi-cover-head b, .events .multi-cover-foot b,.events .multi-kicker {color:var(--yellow)}
+.events .multi-cover-copy h1 {font-size:100px;letter-spacing:-2px;line-height:1.12;font-weight:850;margin:18px 0 21px}
+.events .multi-cover-copy p {font-size:36px;max-width:945px}
+.events .multi-cover-foot {font-size:25px}
+.ev {background:var(--paper);color:var(--ink);padding:46px 62px 42px;display:flex;flex-direction:column}
+.ev h2,.ev h3,.ev p,.ev figure,.ev ol {margin:0;padding:0}
+.ev-head,.ev-head b,.ev-date,.ev-schedule h2,.ev footer,.ev-where>div {display:flex;align-items:center;justify-content:space-between}
+.ev-head {border-bottom:2px solid var(--line);font-size:28px;font-weight:650;letter-spacing:.5px;padding-bottom:22px}
+.ev-head b {gap:12px;font:800 32px Arial,sans-serif;letter-spacing:-.4px}
+.ev-head span {white-space:nowrap}
+.ev-head img {width:51px;height:51px}
+.ev-head>span {color:var(--blue)}
+.ev-date {margin-top:34px;line-height:1;gap:16px}
+.ev-date time {font:750 79px/1.06 "Helvetica Neue",Arial,sans-serif;color:var(--blue);letter-spacing:-2px}
+.ev-date small {font:650 34px "PingFang SC",sans-serif;letter-spacing:0;vertical-align:8px;margin-left:7px}
+.ev-date strong {font-size:47px;letter-spacing:2px}
+.ev-title {margin:35px 0 30px}
+.ev-title>div {font-size:30px;color:var(--quiet);font-weight:600;line-height:1.4}
+.ev-title h2 {font-size:62px;line-height:1.18;font-weight:800;margin-top:13px;letter-spacing:-1px;text-wrap:balance}
+.ev-detail figure {display:flex;gap:35px;align-items:center;padding:25px 0;border-block:2px solid var(--line)}
+.ev-detail figure img {width:208px;height:244px;flex-shrink:0;object-fit:cover;object-position:center 27%;border-radius:8px}
+.ev-bio small {color:var(--blue);font-size:28px;font-weight:650}
+.ev-bio h3 {font-size:49px;font-weight:790;line-height:1.3;margin:6px 0}
+.ev-bio p {font-size:31px;line-height:1.35;font-weight:550}
+.ev-bio figcaption {font-size:23px;margin-top:15px;color:#54637e;line-height:1.35}
+.ev-summary {font-size:37px;font-weight:475;line-height:1.52;letter-spacing:.1px;text-wrap:pretty}
+.ev-detail .ev-summary {margin:29px 0}
+.ev-where {font-size:35px;line-height:1.4;margin-bottom:24px}
+.ev-where>div {align-items:baseline;justify-content:flex-start;gap:26px;margin-top:10px}
+.ev-where b {color:var(--blue);white-space:nowrap;font-size:30px}
+.ev-where span {font-weight:650}
+.ev-where time {font-variant-numeric:tabular-nums}
+.ev-detail footer {gap:30px;margin-top:auto;background:var(--ink);color:white;padding:20px 27px 19px 32px;border-radius:12px}
+.ev-detail footer>div:first-child {flex:1}
+.ev-detail footer b {color:var(--yellow);font-size:29px}
+.ev-detail footer p {font-size:31px;line-height:1.46;margin-top:9px;text-wrap:pretty}
+.ev-notice {display:flex;align-items:center;gap:6px;flex-direction:column;flex-shrink:0}
+.ev-notice img {width:180px;height:180px;image-rendering:pixelated}
+.ev-notice span {font-size:22px;line-height:1.25}
+.ev-schedule h2 {font-size:62px;line-height:1.25;letter-spacing:-1px;align-items:baseline;margin:35px 0 18px}
+.ev-schedule h2 small {font-size:27px;letter-spacing:.2px;color:var(--quiet);font-weight:500}
+.ev-schedule ol {display:flex;flex-direction:column;flex:1;min-height:0;justify-content:center}
+.ev-schedule li {display:grid;align-items:center;grid-template-columns:165px 104px 106px 1fr 64px;gap:11px;flex:1;max-height:240px;border-top:2px solid var(--line)}
+.ev-schedule time {font:750 32px/1.1 Arial,sans-serif;letter-spacing:-.8px;color:var(--blue)}
+.ev-schedule li b {font-size:37px}
+.ev-schedule li img {width:87px;height:87px;object-fit:cover;object-position:center 28%;border-radius:50%}
+.ev-schedule li span {font-size:35px;font-weight:730;line-height:1.18}
+.ev-schedule li small {display:block;font-size:27px;font-weight:500;color:var(--quiet);margin-top:7px}
+.ev-schedule em {font:650 27px Arial,sans-serif;color:var(--blue);text-align:right}
+.ev-schedule footer {margin-top:12px;position:relative;isolation:isolate;min-height:135px;border-radius:9px;overflow:hidden;background:var(--ink);color:white;padding:24px 25px;gap:16px}
+.ev-schedule footer img {position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-1;opacity:.27}
+.ev-schedule footer span {font-size:22px}
+.ev-schedule footer b {font-size:27px;color:var(--yellow)}
+.ev-compact .ev-date {margin-top:24px}
+.ev-compact .ev-title {margin:27px 0 22px}
+.ev-compact figure {padding:18px 0}
+.ev-compact .ev-summary {margin:23px 0 16px; font-size:36px;line-height:1.46}
+.ev-compact .ev-where {margin-bottom:17px;font-size:34px}
+.ev-date time {letter-spacing:-.8px}
+.ev-schedule time {letter-spacing:0}
+
+/* 独立速览页的每一行均通往原通知，后续页用于不同的多人活动。 */
+.ev-quick {padding-top:36px;padding-bottom:28px}
+.ev-quick h2 {display:flex;justify-content:space-between;align-items:baseline;font-size:53px;margin:23px 0 15px;line-height:1.25}
+.ev-quick h2 small {font-size:27px;color:var(--quiet);font-weight:500}
+.ev-quick ol {display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0}
+.ev-quick li {display:grid;grid-template-columns:160px 104px 1fr 150px;column-gap:15px;align-items:center;flex:1;max-height:255px;border-top:2px solid var(--line)}
+.ev-quick strong {display:block;font-size:32px;margin-top:3px}
+.ev-quick time {font:750 32px/1.05 "Helvetica Neue",Arial,sans-serif;color:var(--blue)}
+.ev-face {width:96px;height:96px;object-fit:cover;object-position:center 26%;border-radius:50%}
+.ev-quick .ev-code {width:148px;height:148px;image-rendering:pixelated}
+.ev-lines {display:flex;flex-direction:column;gap:6px;line-height:1.22}
+.ev-lines b {font-size:34px;letter-spacing:-.4px}
+.ev-lines span {font-size:28px;color:var(--blue);font-weight:660}
+.ev-lines small {font-size:25px;color:var(--quiet)}
+.ev-quick footer {position:relative;min-height:77px;overflow:hidden;isolation:isolate;background:var(--ink);color:white;border-radius:7px;padding:12px 23px;font-size:22px;margin-top:9px}
+.ev-quick footer img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:.19;z-index:-1}
+.ev-quick footer b {font-size:25px;color:var(--yellow)}
+.ev-forum .ev-date {margin-top:26px}
+.ev-forum .ev-date time {font-size:72px}
+.ev-forum .ev-title {margin:23px 0 20px}
+.ev-forum .ev-title h2 {font-size:57px;line-height:1.18}
+.ev-forum figure {display:block;border:0;padding:0}
+.ev-forum figure img {display:block;width:100%;height:300px;border-radius:8px;object-fit:cover;object-position:center}
+.ev-forum figcaption {font-size:24px;line-height:1.25;color:var(--quiet);margin-top:10px}
+.ev-forum .ev-summary {font-size:35px;line-height:1.44;margin:19px 0 12px}
+.ev-forum .ev-where {margin-bottom:12px;padding-top:6px;font-size:32px;line-height:1.29;border-top:2px solid var(--line)}
+.ev-forum .ev-where>div {margin-top:8px;gap:18px}
+.ev-forum .ev-where b {font-size:28px}
+.ev-forum footer {padding:16px 25px 13px 28px}
+.ev-forum footer p {font-size:30px;line-height:1.38;margin-top:6px}
+.ev-forum .ev-notice img {width:168px;height:168px}
+.ev-forum .ev-pair {display:flex;align-items:center;gap:18px}
+.ev-forum .ev-pair img {display:block;width:calc(50% - 9px);height:300px;object-fit:contain;background:#fff}

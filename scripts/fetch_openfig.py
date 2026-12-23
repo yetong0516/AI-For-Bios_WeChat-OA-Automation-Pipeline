@@ -1,81 +1,161 @@
 #!/usr/bin/env python3
-"""fetch_openfig.py — 从开放预印本(bioRxiv 等)抓论文原图，用于「顶刊精读」。
+"""从开放论文页下载论文原图，不截图、不重编码。
 
-为什么需要它：Nature/Science 正刊图有付费墙+版权；开放的 bioRxiv 预印本图可署名转载，
-但 bioRxiv 用 Cloudflare 人机验证挡住了 curl/requests（返回"Just a moment"挑战页）。
-本脚本用 playwright 真浏览器内核过掉 Cloudflare，再在"已过验证的页面里"取图。
+支持 bioRxiv 常见的 F1.full.jpg / F1.large.jpg 链接。脚本使用正常浏览器
+加载页面，再通过同一浏览器上下文下载图片原始字节。如页面要求人机验证或
+登录且无法正常访问，脚本会停止；不绕过验证，不用 canvas/JPEG 重编码
+冒充「原图」。
 
 用法：
-    python3 scripts/fetch_openfig.py <bioRxiv .full 页面URL> <输出目录> [最大图号=9]
-例：
-    python3 scripts/fetch_openfig.py \\
-      https://www.biorxiv.org/content/10.64898/2026.02.10.704909v1.full \\
-      drafts/2026-07-02_xxx/rawfigs 9
+    python3 scripts/fetch_openfig.py <开放论文页URL> <输出目录> [最大图号=9]
 
-抓到的是 F1.jpg、F2.jpg…（论文主图）。best-effort：Cloudflare 偶尔仍会拦个别图，
-多跑一两次或减小并发即可。抓到后自己挑一张有代表性的（通常 F1 是研究设计总图）
-resize 进 images/figures/，正文图注注明"论文原图（bioRxiv 预印本）"。
+产物：F1.jpg、F2.jpg… + manifest.json（原图 URL、像素尺寸、SHA-256）。
 """
-import re, sys, time, base64, os
+
+import hashlib
+import io
+import json
+import re
+import sys
+from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
-PAGE = sys.argv[1] if len(sys.argv) > 1 else ""
-OUT = sys.argv[2] if len(sys.argv) > 2 else "rawfigs"
-MAXN = int(sys.argv[3]) if len(sys.argv) > 3 else 9
-UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
-# 在已过 Cloudflare 的页面里，用 <img>+canvas 把图转出来（走浏览器图片加载通道，不触发 XHR 挑战）
-_JS = """async(u)=>{return await new Promise(res=>{const im=new Image();
-im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
-c.getContext('2d').drawImage(im,0,0);try{res(c.toDataURL('image/jpeg',0.92))}catch(e){res('TAINT')}};
-im.onerror=()=>res('ERR');im.src=u;setTimeout(()=>res('TIMEOUT'),25000)})}"""
+PAGE = sys.argv[1] if len(sys.argv) > 1 else ""
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("rawfigs")
+MAXN = int(sys.argv[3]) if len(sys.argv) > 3 else 9
+UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+
+
+def _dimensions(data: bytes):
+    try:
+        from PIL import Image
+        with Image.open(io.BytesIO(data)) as image:
+            return image.size
+    except Exception:
+        return None
+
+
+def _candidate_urls(page) -> dict[int, list[str]]:
+    urls = page.eval_on_selector_all(
+        "img,a",
+        """els => [...new Set(els.flatMap(e => [e.href, e.currentSrc, e.src])
+          .filter(Boolean).map(u => u.split('#')[0]))]""",
+    )
+    grouped: dict[int, list[str]] = {}
+    for url in urls:
+        match = re.search(r"/F(\d+)\.(full|large)\.(jpe?g|png)(?:\?|$)", url, re.I)
+        if not match:
+            continue
+        number = int(match.group(1))
+        if number > MAXN:
+            continue
+        clean = url.split("?", 1)[0]
+        candidates = grouped.setdefault(number, [])
+        if ".large." in clean:
+            candidates.append(clean.replace(".large.", ".full."))
+        candidates.append(clean)
+    for number, candidates in grouped.items():
+        grouped[number] = list(dict.fromkeys(sorted(
+            candidates,
+            key=lambda value: (".full." not in value, value),
+        )))
+    return grouped
+
+
+def _download_original(context, page_url: str, candidates: list[str]):
+    errors = []
+    for url in candidates:
+        try:
+            response = context.request.get(url, headers={"Referer": page_url}, timeout=60000)
+            content_type = (response.headers.get("content-type") or "").split(";", 1)[0].lower()
+            if not response.ok or not content_type.startswith("image/"):
+                errors.append(f"{url} -> HTTP {response.status} {content_type}")
+                continue
+            data = response.body()
+            if not data:
+                errors.append(f"{url} -> 空响应")
+                continue
+            return url, content_type, data, errors
+        except Exception as exc:
+            errors.append(f"{url} -> {exc}")
+    return None, None, None, errors
 
 
 def main():
     if not PAGE:
-        print("用法: fetch_openfig.py <预印本.full页URL> <输出目录> [最大图号]"); return 1
-    os.makedirs(OUT, exist_ok=True)
-    with sync_playwright() as p:
-        b = p.chromium.launch(headless=True)
-        ctx = b.new_context(user_agent=UA, viewport={"width": 1400, "height": 1000})
-        pg = ctx.new_page()
-        pg.goto(PAGE, wait_until="domcontentloaded", timeout=60000)
-        for _ in range(20):                       # 等 Cloudflare 挑战过掉
-            if "Just a moment" not in pg.title():
-                break
-            time.sleep(1.5)
-        if "Just a moment" in pg.title():
-            print("❌ 没能过 Cloudflare，稍后重试或改用浏览器扩展"); b.close(); return 2
-        urls = pg.eval_on_selector_all("img,a",
-            "els=>[...new Set(els.map(e=>e.src||e.href)"
-            ".filter(u=>u&&/\\/F\\d+\\.large\\.jpg/.test(u)).map(u=>u.split('?')[0]))]")
-        seen = {}
-        for u in urls:
-            m = re.search(r'/F(\d+)\.large\.jpg', u)
-            if m:
-                seen[int(m.group(1))] = u
-        figs = [(k, seen[k]) for k in sorted(seen) if k <= MAXN]
-        if not figs:
-            print("⚠ 页面里没找到 .large.jpg 图链接（可能没渲染完），重跑一次试试"); b.close(); return 3
+        print("用法: fetch_openfig.py <开放论文页URL> <输出目录> [最大图号]")
+        return 1
+    OUT.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "source_page_url": PAGE,
+        "retrieval_method": "browser-download-original",
+        "images": [],
+        "errors": [],
+    }
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        context = browser.new_context(user_agent=UA, viewport={"width": 1400, "height": 1000})
+        page = context.new_page()
+        try:
+            page.goto(PAGE, wait_until="domcontentloaded", timeout=60000)
+        except Exception as exc:
+            print(f"❌ 页面无法正常打开: {exc}")
+            browser.close()
+            return 2
+
+        title = page.title().lower()
+        body_text = page.locator("body").inner_text(timeout=10000).lower()
+        blocked_markers = ("just a moment", "captcha", "verify you are human", "人机验证")
+        if any(marker in title or marker in body_text[:2000] for marker in blocked_markers):
+            print("❌ 页面要求人机验证，本脚本不绕过。请改用作者/机构公开图或手动获取已授权原图。")
+            browser.close()
+            return 2
+
+        grouped = _candidate_urls(page)
+        if not grouped:
+            print("⚠ 页面里没找到 F*.full/large 原图链接。")
+            browser.close()
+            return 3
+
         got = 0
-        for k, u in figs:
-            data = None
-            for _try in range(3):                 # 每张最多试 3 次
-                data = pg.evaluate(_JS, u)
-                if isinstance(data, str) and data.startswith("data:image"):
-                    break
-                time.sleep(2)
-            if isinstance(data, str) and data.startswith("data:image"):
-                raw = base64.b64decode(data.split(",", 1)[1])
-                open(f"{OUT}/F{k}.jpg", "wb").write(raw)
-                print(f"  F{k}: OK {len(raw)//1024}KB"); got += 1
-            else:
-                print(f"  F{k}: 失败({str(data)[:20]})")
-            time.sleep(1.5)
-        b.close()
-        print(f"完成：{got}/{len(figs)} 张 → {OUT}")
-        return 0 if got else 4
+        for number in sorted(grouped):
+            url, content_type, data, errors = _download_original(context, PAGE, grouped[number])
+            if not data:
+                manifest["errors"].append({"figure": number, "attempts": errors})
+                print(f"  F{number}: 失败（原图下载均未成功）")
+                continue
+            suffix = ".png" if content_type == "image/png" else ".jpg"
+            target = OUT / f"F{number}{suffix}"
+            target.write_bytes(data)
+            dims = _dimensions(data)
+            record = {
+                "figure": number,
+                "file": target.name,
+                "origin_url": url,
+                "content_type": content_type,
+                "bytes": len(data),
+                "sha256": hashlib.sha256(data).hexdigest(),
+                "width": dims[0] if dims else None,
+                "height": dims[1] if dims else None,
+            }
+            manifest["images"].append(record)
+            got += 1
+            size_text = f" {dims[0]}x{dims[1]}" if dims else ""
+            print(f"  F{number}: OK {len(data)//1024}KB{size_text} [原始字节]")
+
+        browser.close()
+
+    (OUT / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"完成：{got}/{len(grouped)} 张 → {OUT}")
+    return 0 if got else 4
 
 
 if __name__ == "__main__":

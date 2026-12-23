@@ -5,8 +5,11 @@
 - 广告过滤: 广告域名黑名单 + DOM 特征(class/id token) + 追踪像素剔除，
   广告容器内的图片和文字都不会进入输出
 - 防盗链: 图片请求自动携带 Referer
-- 截图兜底: --render auto (默认) 时，SPA/JS 渲染页面自动用 playwright
-  重新渲染提取；下载失败的图片在渲染页面中对 <img> 元素截图保存
+- 原图优先: 先收集 data-original / 图片链接 / srcset 最大候选，manifest
+  记录像素尺寸与 SHA-256，方便筛图时确认没拿缩略图。
+- 截图只兜底: --render auto (默认) 时，SPA/JS 渲染页面自动用 playwright
+  重新渲染提取；下载失败才会对 <img> 元素截图，且 manifest 标为 screenshot，
+  不得冒充 source_original。
 
 用法:
     python3 site_scraper.py <URL> [--out DIR] [--depth N] [--max-pages N]
@@ -127,6 +130,9 @@ def strip_ads(soup):
     """从 soup 中移除广告元素，返回移除记录列表。"""
     removed = []
     for tag in soup.find_all(element_is_ad):
+        # 父节点先被 decompose 后，子节点会被拆空（name/attrs 变 None），跳过
+        if tag.name is None or tag.attrs is None or getattr(tag, "decomposed", False):
+            continue
         desc = f"<{tag.name} class={tag.get('class')} id={tag.get('id')}>"
         removed.append(desc)
         tag.decompose()
@@ -266,6 +272,7 @@ class SiteScraper:
         self.seen_pages = set()
         self.seen_img_urls = set()
         self.seen_img_hashes = {}  # content sha1 -> filename
+        self.seen_img_meta = {}    # content sha1 -> dimensions/hash metadata
         self.manifest = {
             "start_url": start_url,
             "pages": [],
@@ -300,10 +307,18 @@ class SiteScraper:
                     continue
             except ValueError:
                 pass
-            for attr in ("src", "data-src", "data-original", "data-lazy-src"):
+            # 先收原图/懒加载地址，最后才收常为缩略图的 src。
+            for attr in ("data-original", "data-full", "data-src", "data-lazy-src", "src"):
                 v = img.get(attr)
                 if v:
                     raw.append(v)
+            # 论文和机构页常用 <a href="原图"><img src="缩略图"></a>。
+            parent = img.find_parent("a", href=True)
+            if parent:
+                href = parent.get("href") or ""
+                path = urlparse(urljoin(base_url, href)).path.lower()
+                if re.search(r"\.(?:jpe?g|png|webp|tiff?|svg)$", path):
+                    raw.insert(0, href)
             srcset = img.get("srcset") or img.get("data-srcset")
             if srcset:
                 raw.extend(self._parse_srcset(srcset))
@@ -349,12 +364,17 @@ class SiteScraper:
 
     @staticmethod
     def _parse_srcset(srcset):
-        out = []
+        ranked = []
         for part in srcset.split(","):
-            cand = part.strip().split()[0] if part.strip() else ""
+            bits = part.strip().split()
+            cand = bits[0] if bits else ""
             if cand:
-                out.append(cand)
-        return out
+                descriptor = bits[1].lower() if len(bits) > 1 else ""
+                match = re.fullmatch(r"([0-9.]+)(w|x)", descriptor)
+                rank = float(match.group(1)) if match else 0.0
+                # x 描述符与 w 不能直接换算，但都比无描述候选更可靠。
+                ranked.append((rank, cand))
+        return [cand for _, cand in sorted(ranked, reverse=True)]
 
     def _note_ad(self, url, reason):
         if self.filter_ads:
@@ -368,6 +388,7 @@ class SiteScraper:
             self.manifest["images"].append({
                 "url": img_url, "page": page_url,
                 "file": self.seen_img_hashes[digest], "dedup": True,
+                **self.seen_img_meta[digest],
             })
             return False
 
@@ -387,9 +408,16 @@ class SiteScraper:
         fname = f"{stem}_{digest[:8]}{ext}"
         (self.img_dir / fname).write_bytes(data)
         self.seen_img_hashes[digest] = fname
+        meta = {
+            "width": dims[0] if dims else None,
+            "height": dims[1] if dims else None,
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
+        self.seen_img_meta[digest] = meta
         self.manifest["images"].append({
             "url": img_url, "page": page_url, "file": fname,
             "bytes": len(data), "method": method, "content_type": ctype,
+            **meta,
         })
         log(f"  [{'shot' if method == 'screenshot' else 'img'}] {fname} ({len(data)//1024} KB)",
             self.quiet)

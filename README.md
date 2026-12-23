@@ -32,18 +32,22 @@ BioSpark ｜ AI For BioScience 专属平台 —— 全球前沿文献解读、�
 
 ## What it is
 
-**BioSpark** is a daily content-production line for biology / life-science news, driven by an agent reading [`SKILL.md`](SKILL.md). You give it a topic (or let it discover a fresh one), and it runs a 7-stage pipeline: topic dedup → news discovery → multi-source scraping → image filtering → Chinese copywriting → dual-platform rendering → **human review**. On approval, it pushes the article to your WeChat **draft box only** — it never mass-sends.
+**BioSpark** is a daily content-production line for biology / life-science news, driven by an agent reading [`SKILL.md`](SKILL.md). You give it a topic (or let it discover a fresh one), and it runs a 7-stage pipeline: topic dedup → candidate ranking and editorial gates → multi-source scraping → image filtering → Chinese copywriting and headline workshop → dual-platform rendering → **human review**. On approval, it pushes the article to your WeChat **draft box only** — it never mass-sends.
 
 It is built for the Chinese-language science-communication account **"AI For Bios"** and encodes hard-won rules for producing clean, non-"AI-flavored" Chinese copy and WeChat-paste-surviving inline HTML.
+
+On demand, it also produces a WeChat **newspic** package: three sourced 1080×1440 visual cards (event, evidence, boundary) plus concise plain-text copy. Every card must contain a real, attributable visual; text-only poster fallbacks are rejected.
+
+The **AI4S editorial desk** improves topic and headline decisions without changing the established article voice. It keeps scientific importance separate from WeChat potential, enforces primary-source / validation / China-coverage gates, binds headline claims to evidence, and appends selection, rejection, edit, and outcome feedback for later backtesting.
 
 ## Pipeline flow
 
 ```mermaid
 flowchart TD
-    A["阶段 0 · 定日期 + 读去重台账"] --> B["阶段 1 · 新闻发现<br/>联网搜索 Nature / Science / Cell / bioRxiv / NIH"]
+    A["阶段 0 · 定日期 + 读去重台账"] --> B["阶段 1 · AI4S 编辑台<br/>候选池 → 双评分 → 事实闸门 → 国内时间差"]
     B --> C["阶段 2 · 多源抓取<br/>site_scraper.py（403 自动回退渲染）"]
     C --> D["阶段 3 · 图片筛选<br/>尺寸 / 比例 / 关键词规则"]
-    D --> E["阶段 4 · 中文写稿<br/>article.md + caption.txt + sources.json"]
+    D --> E["阶段 4 · 中文写稿 + 标题工作台<br/>多公式候选 → 证据绑定 → 标题 QA"]
     E --> F1["阶段 5-GZH · 公众号长图文<br/>内联样式 HTML + 封面 + 套主题"]
     E --> F2["阶段 5-XHS · 小红书<br/>6 张固定卡片"]
     F1 --> G["阶段 6 · 人工审核闸<br/>REVIEW.md · 通过 / 修订 / 跳过"]
@@ -78,7 +82,8 @@ This is a Claude Code Skill. Put it where Claude Code discovers skills:
 git clone git@github.com:yetong0516/BioSpark_AI-For-Bios_WeChat-OA-Automation-Pipeline.git \
   ~/.claude/skills/ai4s-pipeline
 
-# Option B — copy just SKILL.md into ~/.claude/skills/ai4s-pipeline/
+# The editorial desk also requires references/, examples/, and scripts/.
+# Do not copy SKILL.md by itself.
 ```
 
 Restart Claude Code, then trigger it (see below).
@@ -89,10 +94,12 @@ Restart Claude Code, then trigger it (see below).
 
    ```bash
    cp secrets/weixin.example.json secrets/weixin.json
-   # edit secrets/weixin.json → appId / appSecret / author
+   # edit secrets/weixin.json → appId / appSecret
    ```
 
    `secrets/weixin.json` is **git-ignored** and must never be committed.
+   The article author is **YeYe**, defined by `DEFAULT_AUTHOR` in
+   `scripts/gzh_publish.py`. A legacy `author` field in credentials does not override it.
 
 2. Add your machine's **outbound IP** to the WeChat OA IP allowlist
    (设置与开发 → 基本配置 → IP 白名单). Draft-push calls `api.weixin.qq.com` directly.
@@ -116,15 +123,26 @@ Trigger keywords (any one activates the skill): `ai4s-xhs`, `生物产线`, `Bio
 You:  用 BioSpark 给 AlphaFold3 最新进展做今天的稿子
 Claude: [activates pipeline]
         Stage 0: dedup against topic_history → drafts/2026-06-19_alphafold3-xxx/
-        Stage 1: WebSearch → Nature coverage …
+        Stage 1: candidate pool → dual scores → evidence gates → select topic
         Stage 2: parallel scrape Nature / Cell / Broad …
         Stage 3: pick 4 figures → images/figures/fig-1..4
-        Stage 4: write article.md + caption + sources.json
+        Stage 4: write article.md + caption + sources.json → headline workshop + QA
         Stage 5: WeChat HTML + cover; 6 Xiaohongshu cards
         Stage 6: write REVIEW.md → STOP, await your review
 You:  approve
 Claude: log review + push to WeChat draft box (draft only)
 ```
+
+On-demand WeChat newspic:
+
+```bash
+# First create <draft>/newspic.json from examples/newspic.example.json
+python3 scripts/newspic.py render <draft>
+python3 scripts/gzh_publish.py <draft> --type newspic
+python3 scripts/gzh_publish.py <draft> --type newspic --draft-push
+```
+
+Newspic reuses the same WeChat AppID/AppSecret configuration as ordinary articles; only the article type and permanent-image payload differ.
 
 ### Daily mode
 
@@ -134,7 +152,8 @@ The pipeline ships no built-in scheduler. A daily 08:00 draft can be driven by C
 
 - **Always stops at the human-review gate.** Publishing is only ever a manual action after you reply `approve`.
 - **Draft box only, never mass-send.** Approval pushes to the WeChat draft box; broadcasting is never automated.
-- **Real, sourced data only.** Every figure carries its source; no fabricated numbers or quotes.
+- **Original-image and layout contracts.** Every figure records its source page, original asset URL, license, dimensions, and SHA-256. The opening box, 22px section headings, and real-image markup are validated before a draft can be pushed.
+- **Editorial lint, not just prompting.** Canned openings, report-like filler, mechanical three-part structure, and oversized paragraphs are checked before handoff.
 - **Sensitive-topic caution.** For cancer / clinical / financial topics the output carries a disclaimer — it is science communication, **not medical or investment advice**.
 
 ## Repository layout
@@ -142,13 +161,20 @@ The pipeline ships no built-in scheduler. A daily 08:00 draft can be driven by C
 ```
 ai4s_pipeline/
 ├── SKILL.md                    Operating spec (the skill manifest)
+├── THIRD_PARTY_NOTICES.md      Open-source attribution and notices
 ├── scripts/
+│   ├── ai4s_topic_editor.py    16-point ranking, evidence gates, headline QA
+│   ├── gzh_contract.py          Stable layout, image provenance, and editorial lint
+│   ├── newspic.py              Deterministic WeChat newspic renderer and validator
 │   ├── site_scraper.py         Multi-source scraper (stage 2)
 │   ├── screenshot_cards.py     HTML → PNG card / cover renderer
 │   ├── gzh_publish.py          WeChat draft validate + --draft-push
 │   ├── gzh_theme.py            Recolor HTML by section theme
-│   ├── fetch_openfig.py        Grab bioRxiv figures past Cloudflare
+│   ├── fetch_openfig.py        Download exact image bytes from open paper pages
 │   └── setup_daily_task.md     Daily-cron config doc
+├── references/                 AI4S rubric, headline playbook, provenance
+├── examples/                   Candidate, headline, and feedback examples
+├── tests/                      Editorial-desk unit tests
 ├── templates/                  WeChat inline-style contract, themes, XHS card CSS
 ├── state/                      Runtime ledgers (dedup / review) — git-ignored
 ├── secrets/

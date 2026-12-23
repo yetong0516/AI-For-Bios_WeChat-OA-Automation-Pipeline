@@ -1,0 +1,63 @@
+{
+  "topic_id": "earth-deep-ai",
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "35 年、超过 200 万条地震波形、174929 条前驱信号和 6 个高潜力散射区",
+      "url": "https://doi.org/example-primary-paper",
+      "verified": true
+    },
+    {
+      "id": "E2",
+      "claim": "研究团队来自中科院地质与地球物理研究所",
+      "url": "https://example.org/institution-release",
+      "verified": true
+    }
+  ],
+  "titles": [
+    {
+      "text": "AI 翻完 35 年地震数据，在地球深处锁定 6 个高散射区域",
+      "pattern": "buried_data",
+      "evidence_ids": ["E1"],
+      "promise": "正文解释数据范围、PKP 前驱信号和高散射区域的科学边界",
+      "risk_note": "使用“高散射区域”，不写成已经确认的新地下结构",
+      "selected": true
+    },
+    {
+      "text": "200 万条地震记录被 AI 重读，17.5 万条隐藏信号浮出水面",
+      "pattern": "quantity_compression",
+      "evidence_ids": ["E1"],
+      "promise": "正文给出精确数量 174929，并说明“隐藏”指过去数据集中未规模化收录",
+      "selected": false
+    },
+    {
+      "text": "中科院用 AI“听”了 35 年地震，地球深处出现 6 个研究靶区",
+      "pattern": "authority_result",
+      "evidence_ids": ["E1", "E2"],
+      "promise": "正文解释“听”的技术含义和研究靶区的限定",
+      "selected": false
+    },
+    {
+      "text": "AI4S 的下一座金矿，可能藏在人类几十年前采集的旧数据里",
+      "pattern": "trend_synthesis",
+      "evidence_ids": ["E1"],
+      "promise": "正文以地震案例为主，补充旧科学数据再分析的趋势证据",
+      "selected": false
+    },
+    {
+      "text": "人工筛不完的地震波，AI 从 200 万条记录里找出了什么？",
+      "pattern": "capability_boundary",
+      "evidence_ids": ["E1"],
+      "promise": "正文说明人工识别瓶颈以及模型实际负责的步骤",
+      "selected": false
+    },
+    {
+      "text": "地球 2900 公里之下：AI 重读旧地震数据，但没有发现 6 座新结构",
+      "pattern": "reality_check",
+      "evidence_ids": ["E1"],
+      "promise": "正文校准海外媒体叙事，区分高潜力散射区和已确认结构",
+      "selected": false
+    }
+  ]
+}
+

@@ -16,7 +16,7 @@
 <head><meta charset="utf-8"><title>公众号草稿</title></head>
 <body style="margin:0;background:#f5f5f5;">
 <!-- 外层容器：677px 是公众号正文实际宽度 -->
-<section style="max-width:677px;margin:0 auto;padding:24px 20px;background:#fff;font-family:-apple-system,'PingFang SC','HarmonyOS Sans SC','Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.75;color:#333;word-break:break-word;">
+<section style="max-width:677px;margin:0 auto;padding:24px 20px;background:#fff;font-family:-apple-system,'PingFang SC','HarmonyOS Sans SC','Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.75;color:#333;word-break:break-word;box-sizing:border-box;">
 
   <!-- 标题（粘贴进公众号后，公众号标题栏单独填，这里的 h1 仅正文导语用，可选） -->
   <!-- 正文从这里开始，按下面各组件拼 -->
@@ -26,76 +26,73 @@
 </html>
 ```
 
+> **外层 section 一律 `padding:24px 20px`，不要改成 0。**
+> 2026-07-29 对已发布文章实测（375px 视口）：微信 `.rich_media_area_primary` 自带左右 20px，
+> 我们的 section 再加 20px，**最终正文文字左右各 40px、宽 295px** —— 这就是正常值。
+> （开头观点框等自带内边距的卡片组件会更窄，也正常。）
+> **推草稿箱前必查**：按 375px 渲染，外面套一层 `padding:0 20px` 模拟微信容器，
+> 量**正文段落**（不是最外层盒子）到左右边缘的距离，应为 40/40 且左右相等。
+> 判断"正不正常"永远以**已发布文章的实测值**为准，不要靠推算改基线。
+
 > 注意：公众号文章**标题**是在后台单独的标题输入框里填的，不在正文里。
 > 正文里可以放一个「导语 / 一句话摘要」，但不要再放一个大 H1 标题（会重复）。
 
 ---
 
-## 0.5 顶部「往期精选」位（每篇最前面）⭐已替换配乐
+## 0.5 顶部「往期精选」（固定小字）
 
-**从此不再放配乐。** 正文最顶部放一行「往期精选，期待你的关注」文字（自带样式），
-其下由审核者在公众号编辑器用「超链接 → 公众号文章」插 2-3 篇**同板块**的往期文章卡片
-（工具介绍配工具介绍、顶刊精读配顶刊精读，以此类推）。文章卡片是微信内部链接，
-**无法由 API/粘贴 HTML 生成**，故 HTML 里只放一行文字 + 一个占位框，卡片人工在编辑器插。
+正文最前面固定保留一行灰色小字，方便编辑器内继续补同板块文章链接：
 
 ```html
-<p style="margin:0 0 12px;text-align:center;font-size:13px;color:#999;letter-spacing:.5px;">「往期精选，期待你的关注」</p>
-<figure style="margin:0 0 20px;">
-  <div style="border:2px dashed #2563eb;border-radius:8px;padding:22px 16px;text-align:center;background:#eef3fd;color:#1a1a1a;font-size:14px;font-weight:600;line-height:1.6;">【往期精选 · 编辑器插入】用「超链接 → 公众号文章」插 2-3 篇<strong style="color:#1d4ed8;">同板块</strong>往期文章</div>
-</figure>
+<p style="margin:0 0 18px;font-size:15px;color:#999;line-height:1.6;">「往期精选，期待你的关注」</p>
 ```
 
-> 占位框的边框/文字色随板块主题走（示例为 blue 工具介绍）；卡片本身在编辑器插，主题色不影响。
+只保留这一行文字，不生成虚线占位框、假卡片或配乐位。若需要往期文章，发布前在编辑器中给这行文字加真实公众号文章内链。
 
-## 1. 板块标签 + 导语（开头两件套）
+## 1. 板块标签
 
-正文最顶部放一个**板块标签**（前沿科创 / 顶刊精读 / 人物专访），用描边胶囊（不填色，
-跨主题都清晰）。紧接一段灰底导语。
+正文最顶部放一个**板块标签**（前沿科创 / 顶刊精读 / 人物专访 / 工具介绍），
+用描边胶囊（不填色，跨主题都清晰）。后面零间距紧接 §1.5 的开头观点框，
+两块不得留白带。胶囊容器用 `font-size:0;line-height:0` 消除微信继承行高，
+再用 `margin-bottom:-1px` 与观点框边缘贴合。
+
+**不再另加灰底导语**，避免和开头观点框重复。
 
 ```html
 <!-- 板块标签：accent 描边胶囊 -->
-<div style="margin:0 0 16px;">
-  <span style="display:inline-block;border:1.5px solid #4ecdc4;color:#16a394;font-size:13px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:1px;">前沿科创</span>
+<div style="margin:0 0 -1px;font-size:0;line-height:0;">
+  <span style="display:inline-block;border:1.5px solid #4ecdc4;color:#16a394;font-size:13px;font-weight:700;line-height:18px;padding:4px 14px;border-radius:20px;letter-spacing:1px;">前沿科创</span>
 </div>
-
-<!-- 导语 -->
-<p style="margin:0 0 24px;padding:14px 18px;background:#f8f9fa;border-radius:8px;font-size:15px;color:#666;line-height:1.7;">
-  导语：用一句话点出这篇讲的核心发现，给读者一个往下读的理由。
-</p>
 ```
 
-## 1.5 编者按 / 观点（推荐：开头融入 BioSpark 自己的理解）
+## 1.5 开头观点框（必带，无标签）
 
-放在板块标签之后、正文之前，用两三句给出「我们怎么看」——不是复述新闻，而是一个有态度的
-判断或框架：为什么值得看、真正的看点在哪、或别人没点破的角度。让号有声音，别打太极。
-用 accent 左竖线 + accent_text 小标签，跟灰底导语区分开（可替代导语，也可并存）。
+放在板块标签之后、第一段正文之前。用一至两句给出一个可核验的判断：真正的看点、
+证据边界或容易被夸大的地方。不复述标题，不写口号。
+
+**按用户最新要求，删除「编者按 · BioSpark」。** 框内只有观点正文，不再放任何栏目自称标签。
 
 ```html
 <section style="margin:0 0 24px;padding:16px 18px;background:#f0fbfa;border-left:4px solid #4ecdc4;border-radius:0 8px 8px 0;">
-  <div style="font-size:13px;font-weight:700;color:#16a394;letter-spacing:1px;margin-bottom:8px;">编者按 · BioSpark</div>
-  <p style="margin:0;font-size:15px;color:#333;line-height:1.8;">两三句我们对这件事的判断/态度，最后可以带一句本文讲什么。有观点，落到具体。</p>
+  <p style="margin:0;font-size:15px;color:#333;line-height:1.8;">一至两句具体判断。先说证据能支持什么，再说不能支持什么。</p>
 </section>
 ```
 
 > 左竖线是单边框，按规约该侧不圆角 → `border-radius:0 8px 8px 0`。
 
-## 2. 分节标题（序号 + 标题 + 下划线 + 小导语）⭐重做
+## 2. 分节标题（序号 + 标题）
 
-旧版只有一条左竖线，分节不明显。新版：上方细分隔线把上一节切断，accent 序号当 kicker，
-加粗大标题，下面一条 accent 短下划线，再跟**一句小导语**点出本节看点。序号、下划线只用
-accent 当文字色/实色块（不在 accent 上压字），三套主题都清晰。
+两篇参考发布稿共同使用「上分隔线 + 两位序号 + 22px H2」。固定为这三个元素，
+不再有时加短下划线、有时加小导语。
 
 ```html
 <section style="margin:40px 0 18px;border-top:1px solid #f0f0f0;padding-top:22px;">
   <div style="font-family:Georgia,'Times New Roman',serif;font-size:14px;font-weight:700;color:#16a394;letter-spacing:1.5px;">01</div>
   <h2 style="font-size:22px;font-weight:800;color:#1a1a1a;line-height:1.3;margin:4px 0 0;letter-spacing:.3px;">小标题文字</h2>
-  <div style="width:40px;height:3px;background:#4ecdc4;border-radius:2px;margin:11px 0 0;"></div>
-  <p style="margin:11px 0 0;font-size:14px;color:#999;line-height:1.65;">本节小导语：一句话说清这一节要回答什么问题，给读者往下读的钩子。</p>
 </section>
 ```
 
-> 序号用 `01 / 02 / 03…` 顺延。**每个分节标题都要带小导语**（这是新硬性要求）。
-> 标题尽量短而有信息量；小导语 ≤ 30 字，口语化、带悬念。
+> 序号用 `01 / 02 / 03…` 顺延。标题尽量短而有信息量。
 
 ## 3. 正文段落
 
@@ -109,7 +106,7 @@ accent 当文字色/实色块（不在 accent 上压字），三套主题都清�
 > 原因：这是段落级样式，作者在公众号编辑器里回车另起一段，新段会自动带缩进（全角空格做不到，且显得怪）。
 > **注意**：`text-indent` 对"以 `<mark>` 高亮开头"的段落，微信里会渲染得偏一点 → **别让正文段以 `<mark>` 开头**，
 > 前面垫一个引导词（如"说白了，""换句话说，"）即可。以 `<strong>` 开头没问题。
-> 只加在叙述性正文段；编者按、导语、小导语、图注、要点列表、数据卡、表格、互动卡、页脚**都不加**。
+> 只加在叙述性正文段；开头观点框、图注、要点列表、数据卡、表格、互动卡、页脚**都不加**。
 ```
 
 ### 强调两档（⭐读者反馈：标重点的形式太多，已砍掉荧光高亮）
@@ -145,26 +142,22 @@ accent 当文字色/实色块（不在 accent 上压字），三套主题都清�
 </section>
 ```
 
-## 5. 配图 figure（关键：半自动手动上传）
+## 5. 配图 figure（固定为真图）
 
-复制粘贴**不会**把图片带进公众号（`file://` 跨域），所以这里只放一个**醒目占位**，
-告诉审核者「此处手动上传哪张图」。审核者在公众号编辑器里把光标放到这个位置，上传 `images/figures/fig-N.jpg`。
+正式 `gongzhonghao.html` 和本地预览都放真 `<img>`。推送脚本会把本地路径换成微信 URL。
+不再产生占位版，也不再维护「正式占位 + 预览真图」两套容易漂移的 HTML。
+可见图注固定只写一句“图N｜具体说明”，不在正文追加图源、署名、授权、版权或“非实景”等尾注；这些信息完整保存在 `sources.json`。
 
 ```html
 <figure style="margin:24px 0;">
-  <div style="border:2px dashed #4ecdc4;border-radius:8px;padding:28px 16px;text-align:center;background:#f0fbfa;color:#1a1a1a;font-size:15px;font-weight:600;">
-    【图1：fig-1.jpg — 在此处手动上传】
-  </div>
+  <img src="images/figures/fig-1.jpg" style="width:100%;border-radius:8px;display:block;">
   <figcaption style="font-size:13px;color:#888;text-align:center;margin-top:8px;line-height:1.6;">
-    图1说明文字（来源：xxx.com）
+    图1｜具体说明
   </figcaption>
 </figure>
 ```
 
-> 如果你想在浏览器预览时**看到真图**（方便审核），可以临时把上面的 `<div>` 换成
-> `<img src="images/figures/fig-1.jpg" style="width:100%;border-radius:8px;display:block;">`，
-> 但记得正式粘贴时图片仍要在公众号后台手动上传——所以**保留占位 div 版本作为粘贴源**最稳妥。
-> 推荐做法：`gongzhonghao.html` 用占位 div 版（粘贴源），另存一份 `gongzhonghao_preview.html` 用真图版（仅本地预览）。
+本地实做案例的照片与成片，按 [本地案例溯源](../references/user_case_media.md) 记录源文件、SHA-256及提帧时间，不虚构网页原图地址。
 
 ## 6. 数据卡（关键数字高亮）
 
@@ -237,7 +230,7 @@ accent 当文字色/实色块（不在 accent 上压字），三套主题都清�
   <div style="margin-bottom:4px;">参考来源：</div>
   <div>· 主源：<span style="color:#16a394;">Nature, 2026-06-18, 文章标题</span></div>
   <div>· 配图来源见 sources.json</div>
-  <div style="margin-top:10px;color:#aaa;">本文由 BioSpark 产线整理，仅作学术科普。</div>
+  <div style="margin-top:10px;color:#aaa;">本文由 YeYe 整理，仅作学术科普。</div>
 </section>
 ```
 
@@ -259,7 +252,7 @@ accent 当文字色/实色块（不在 accent 上压字），三套主题都清�
 ## 排版规约（写 gongzhonghao.html 时遵守）
 
 - **不用 emoji**（本机无 emoji 字体，且公众号端显示不稳定）。
-- 字号：H2 = 20px、正文 = 16px、图注/页脚 = 13px。手机端正文 16px 最舒适。
+- 字号：H2 = 22px、正文 = 16px、图注/页脚 = 13px。手机端正文 16px 最舒适。
 - 段落之间用 `margin-bottom`，**不要**用空 `<p>` 撑行（公众号会清掉）。
 - **段落要短**：每段最多 2-3 句、约 3-5 行手机屏。出现"一段四五句以上"就拆开，或改用「要点列表」「数据卡」打断。手机端长段是可读性头号杀手。
 - **每 2-3 段就有一个视觉落点**：彩色加粗 / 配图 / 数据卡 / 引语卡 / 要点列表 / 换行分段，轮着来，别让读者连看四五段纯文字。（**不再用荧光高亮**）
@@ -267,7 +260,8 @@ accent 当文字色/实色块（不在 accent 上压字），三套主题都清�
 - **微信会剥掉 `display:flex` / `display:grid` / `linear-gradient` / `position:absolute`**：多栏布局一律用 `<table>`，背景用实色，不要靠 flex 或绝对定位排版（否则手机端塌成乱码）。
 - 颜色：中性色 `#1a1a1a / #333 / #666 / #888 / #f8f9fa`；强调色用 aqua 基准——**行内文字**重点用深色 `#16a394`（白底可读），**色块/大数字/边框/下划线**用亮色 `#4ecdc4`。主题切换时随主色一起变。
 - **自制图/卡片字体要统一**：一张图里字体形式（字号档位 + 粗细 + 字族）尽量收敛，**别在一张卡里堆三种以上**。标题一档、正文一档、辅助说明一档，够了。中英文用同一 font-family 优先级，别中文用系统字、英文又换成 serif。
-- **配图必须高清**：优先**下原图高分辨率**再按需裁剪（保留原始画质）；论文图从预印本/期刊取大图，自制图渲染时 `--scale 2` 或视口调大（≥1000px 宽）。低清糊图要么重下原图，**要么 AI 放大修复**后再用，别直接塞进正文。
+- **配图必须高清**：优先**下载原始字节**，再从原图生成发布副本；不能把元素截图、页面截屏或放大后的缩略图写成 `source_original`。正文图宽默认 ≥ 900px，每图记录来源页、原图 URL、授权、像素和 SHA-256。
+- **PDF原图表裁切**：直接渲染论文PDF的原始区域时，标为 `source_screenshot`，方法写 `pdf-render-crop`；记录 `pdf_source_file`、`pdf_sha256`、从1开始的 `pdf_page` 和 `pdf_crop_points`（PDF点坐标）。这类裁图保留原标注，不重绘数据，也不冒充直接下载的完整原图。
 - **字体不可内嵌**：公众号正文用的是读者手机系统字体（iOS=苹方 PingFang SC，安卓=各自默认），微信会剥掉 @font-face，无法强制统一字体。只能排好 font-family 优先级（已 PingFang SC 优先）。要精确控制字体只能在**封面图**上做（封面是我们渲染的 PNG）。
-- 文风规范与小红书一致：开头直接进事件、禁用「赋能/闭环/底层逻辑/总而言之」等 AI 味词、结尾留一个具体问题。
+- 文风执行 [`../references/editorial_voice.md`](../references/editorial_voice.md)：开头直接进事件，先写事实再下判断，删掉套话、机械三段式和报告腔。
 - 字数 1500–2500 字（与 `article.md` 同源，可直接由 article.md 转写为带样式的段落）。

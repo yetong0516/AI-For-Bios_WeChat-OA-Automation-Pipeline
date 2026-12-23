@@ -1,0 +1,69 @@
+{
+  "brand": "AI For Bios",
+  "selected_on": "2026-11-17",
+  "selected_by_user": true,
+  "master_file": "mark.png",
+  "master_source": "output/skybios-logo-v11/skybios-symbol.png",
+  "master_sha256": "de16b461b4b7887814bf9244a61f16e93a2542d477a375ed2e3912a3672bccd0",
+  "brand_colors": {
+    "cobalt": "#344BEE",
+    "lavender": "#BCC8FF",
+    "paper": "#FFFFFF",
+    "light_background": "#EEF1FF",
+    "text": "#15213A"
+  },
+  "typography": {
+    "latin": "DM Sans",
+    "cjk": "PingFang SC",
+    "layout_source": "源文件/品牌排版.html"
+  },
+  "provenance": {
+    "icon": "本对话既有图标，由用户本轮截图选定。源 PNG 字节复用。",
+    "qr": "解码原公众号二维码，再用同一内容重新编码；关注尾图、介绍图成图均解码匹配。",
+    "constraints": "用户上传界面截图支持 PNG/JPG 等格式且文件小于 2 MB。",
+    "font_license": "SIL OFL 1.1，随素材包附 DM-Sans-OFL.txt。"
+  },
+  "exports": {
+    "mark.png": {
+      "source": "02_Logo/独立图标-透明.png",
+      "sha256": "de16b461b4b7887814bf9244a61f16e93a2542d477a375ed2e3912a3672bccd0"
+    },
+    "avatar-white.png": {
+      "source": "01_头像/公众号头像-白底-1024.png",
+      "sha256": "95cbd99de0ea1f1046896fe1e5b0a113e4d175098bf72aa3f7c204a10cfdd0a4"
+    },
+    "avatar-lavender.png": {
+      "source": "01_头像/公众号头像-浅紫底-1024.png",
+      "sha256": "f7aa9159864801d5773f7b311c2e9c6a9c10539f5e43dda1344c5aa6b4dcad69"
+    },
+    "logo-horizontal-light.png": {
+      "source": "02_Logo/横版Logo-透明浅底用.png",
+      "sha256": "4fe16f0265fa4e006a1c7476250c34d495427c1d67ec55ea151502edc579d75e"
+    },
+    "logo-horizontal-dark.png": {
+      "source": "02_Logo/横版Logo-透明深底用.png",
+      "sha256": "0fd0d31d9d666a57169289145b68b4afb5ca1f6b26f1f60c2c7127c12b502ca3"
+    },
+    "logo-vertical.png": {
+      "source": "02_Logo/竖版Logo-透明.png",
+      "sha256": "1da5922be873249836e55f5d946055f1ac19e6544c21586f2315e37ff46ed7d0"
+    },
+    "newspic-header-light.png": {
+      "source": "04_贴图与关注/贴图页眉-透明浅底用-1080x140.png",
+      "sha256": "8bb4a313a55aed965a1130a18a3bdb4608f47af9dd9df09defed34ca290ec35b"
+    },
+    "newspic-header-dark.png": {
+      "source": "04_贴图与关注/贴图页眉-透明深底用-1080x140.png",
+      "sha256": "f145af5764fac86f0f486ecc445feb579b79f128409486633b20c274a4bf98f2"
+    },
+    "follow-footer.png": {
+      "source": "04_贴图与关注/关注尾图-1080x480.png",
+      "sha256": "7cda4333ce18f7b0bc090e886498bee6f0953128adc24d5897694f83c1ad4694"
+    },
+    "wechat-qr.png": {
+      "source": "04_贴图与关注/公众号二维码.png",
+      "sha256": "39563621d8e08d729e50f94c806a691e79fd0e071c83754966bd507dfe15c74e"
+    }
+  },
+  "delivery_directory": "output/AI-For-Bios-品牌包-2026-11-17"
+}

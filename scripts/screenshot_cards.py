@@ -23,6 +23,52 @@ import time
 from pathlib import Path
 
 
+def render_cards(html_path: Path, out_dir: Path, *, width=1080, height=1440,
+                 name="card", scale=2, zero_pad=1):
+    """渲染 HTML 中的 .card 元素，返回输出路径列表。"""
+    html_path = Path(html_path).resolve()
+    out_dir = Path(out_dir).resolve()
+    if not html_path.exists():
+        raise FileNotFoundError(f"文件不存在: {html_path}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        raise RuntimeError(
+            "需要安装 playwright (pip install playwright && playwright install chromium)"
+        ) from exc
+
+    outputs = []
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        page = browser.new_page(
+            viewport={"width": width, "height": height},
+            device_scale_factor=scale,
+        )
+        page.goto(html_path.as_uri(), wait_until="networkidle")
+        time.sleep(0.25)
+        cards = page.query_selector_all(".card")
+        if not cards:
+            browser.close()
+            raise RuntimeError("未找到 .card 元素")
+        for index, card in enumerate(cards, 1):
+            suffix = str(index).zfill(zero_pad)
+            path = out_dir / f"{name}-{suffix}.png"
+            card.screenshot(path=str(path))
+            outputs.append(path)
+        browser.close()
+
+    from PIL import Image
+    expected = (width * scale, height * scale)
+    for path in outputs:
+        with Image.open(path) as image:
+            actual = image.size
+        if actual != expected:
+            raise RuntimeError(f"{path.name} 尺寸 {actual[0]}x{actual[1]}, 预期 {expected[0]}x{expected[1]}")
+    return outputs
+
+
 def main():
     ap = argparse.ArgumentParser(description="卡片 HTML → PNG 截图")
     ap.add_argument("html", help="卡片 HTML 文件路径")
@@ -31,6 +77,8 @@ def main():
     ap.add_argument("--width", type=int, default=1080, help="视口宽度（默认 1080）")
     ap.add_argument("--height", type=int, default=1440, help="视口高度（默认 1440）")
     ap.add_argument("--name", default="card", help="输出文件前缀（默认 card → card-1.png）")
+    ap.add_argument("--zero-pad", type=int, default=1,
+                    help="序号补零位数（默认 1；贴图使用 2）")
     args = ap.parse_args()
 
     html_path = Path(args.html).resolve()
@@ -39,47 +87,24 @@ def main():
         return 1
 
     out_dir = Path(args.out) if args.out else html_path.parent
-    out_dir.mkdir(parents=True, exist_ok=True)
-
     try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        print("错误: 需要安装 playwright (pip install playwright && playwright install chromium)",
-              file=sys.stderr)
+        outputs = render_cards(
+            html_path,
+            out_dir,
+            width=args.width,
+            height=args.height,
+            name=args.name,
+            scale=args.scale,
+            zero_pad=args.zero_pad,
+        )
+    except (FileNotFoundError, RuntimeError) as exc:
+        print(f"错误: {exc}", file=sys.stderr)
         return 1
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page(
-            viewport={"width": args.width, "height": args.height},
-            device_scale_factor=args.scale,
-        )
-        page.goto(f"file://{html_path}", wait_until="networkidle")
-        time.sleep(1)
-
-        cards = page.query_selector_all(".card")
-        if not cards:
-            print("错误: 未找到 .card 元素", file=sys.stderr)
-            browser.close()
-            return 1
-
-        print(f"找到 {len(cards)} 张卡片")
-        for i, card in enumerate(cards, 1):
-            path = out_dir / f"{args.name}-{i}.png"
-            card.screenshot(path=str(path))
-            print(f"  {args.name}-{i}.png ({path.stat().st_size // 1024} KB)")
-
-        browser.close()
-
-    from PIL import Image
-    for i in range(1, len(cards) + 1):
-        im = Image.open(out_dir / f"{args.name}-{i}.png")
-        w, h = im.size
-        expected_w, expected_h = args.width * args.scale, args.height * args.scale
-        if w != expected_w or h != expected_h:
-            print(f"  警告: {args.name}-{i}.png 尺寸 {w}x{h}, 预期 {expected_w}x{expected_h}")
-
-    print(f"\n完成: {len(cards)} 张卡片 → {out_dir}")
+    print(f"找到 {len(outputs)} 张卡片")
+    for path in outputs:
+        print(f"  {path.name} ({path.stat().st_size // 1024} KB)")
+    print(f"\n完成: {len(outputs)} 张卡片 → {Path(out_dir).resolve()}")
     return 0
 
 
