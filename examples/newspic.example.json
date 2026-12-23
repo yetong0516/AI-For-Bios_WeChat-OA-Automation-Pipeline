@@ -4,8 +4,8 @@
   "section": "前沿科创",
   "date": "2026-09-11",
   "source_url": "https://example.org/paper",
-  "hashtags": ["#AI4Science", "#BioSpark"],
-  "content": "研究团队公布了一组可核验的序列检索结果，公开数据覆盖多个样本与物种。这项工作补上了模型回查真实观测证据的检索层，但还没有证明能直接改变临床结局。目前更适合把它理解成研究基础设施。\n\n原文：https://example.org/paper\n\n#AI4Science #BioSpark",
+  "hashtags": ["#AI4Science", "#生命科学"],
+  "content": "研究团队公布了一组可核验的序列检索结果，公开数据覆盖多个样本与物种。这项工作补上了模型回查真实观测证据的检索层，但还没有证明能直接改变临床结局。目前更适合把它理解成研究基础设施。\n\n原文：https://example.org/paper\n\n#AI4Science #生命科学",
   "need_open_comment": 1,
   "only_fans_can_comment": 0,
   "cards": [

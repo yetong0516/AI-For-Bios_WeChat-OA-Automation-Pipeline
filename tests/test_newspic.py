@@ -185,6 +185,8 @@ class NewspicPublishTests(unittest.TestCase):
             token_call.assert_called_once_with("same-app", "same-secret")
             self.assertEqual(result["status"], "verified")
             self.assertEqual(fake.added_article["article_type"], "newspic")
+            self.assertEqual(fake.added_article["author"], "YeYe")
+            self.assertEqual(result["verification"]["author_returned"], "YeYe")
             self.assertNotIn("thumb_media_id", fake.added_article)
             self.assertEqual(result["images_uploaded"], 3)
 

@@ -267,7 +267,13 @@ def _check_wx(resp_json: dict, where: str):
         if code == 40164:
             ip = re.search(r"(\d+\.\d+\.\d+\.\d+)", msg)
             if ip:
-                extra = f"\n      → 需加白名单的 IP：{ip.group(1)}"
+                # 隐私：只暴露前 2 段（X.X.*.*），完整 IP 让用户在本机
+                # `curl ifconfig.me` / 路由器后台取。完整 IP 直接打到
+                # 错误日志里会让共享屏幕/截图泄露用户家庭网络位置。
+                ip_masked = ".".join(ip.group(1).split(".")[:2]) + ".*.*"
+                extra = (f"\n      → 需加白名单的 IP：{ip_masked}  "
+                         f"（完整 IP 已掩码；本机查 `curl ifconfig.me` 或 "
+                         f"看路由器后台拿完整值）")
         raise WeixinError(f"[{where}] 微信返回 errcode={code} errmsg={msg}"
                           + (f"\n  提示：{hint}{extra}" if hint else ""))
 
@@ -396,6 +402,7 @@ def _upload_newspic_images(token: str, draft: Path, appid: str, data: dict = Non
 def _newspic_article(data: dict, media_ids: list[str], title_override=None) -> dict:
     title = (title_override or data["title"]).strip()
     preview = newspic_mode.preview_payload(dict(data, title=title))["articles"][0]
+    preview["author"] = DEFAULT_AUTHOR
     preview["image_info"] = {"image_list": [
         {"image_media_id": media_id} for media_id in media_ids
     ]}
@@ -436,8 +443,12 @@ def _verify_newspic_readback(readback: dict, expected: dict) -> dict:
         "image_count": len(actual_ids) == len(expected_ids),
         "image_order": actual_ids == expected_ids,
         "cover_crops": crop_set(article) == crop_set(expected),
+        "author_if_returned": not article.get("author") or article["author"] == DEFAULT_AUTHOR,
     }
-    return {"passed": all(checks.values()), "checks": checks, "actual_image_media_ids": actual_ids}
+    return {
+        "passed": all(checks.values()), "checks": checks,
+        "actual_image_media_ids": actual_ids, "author_returned": article.get("author"),
+    }
 
 
 def draft_push_newspic(draft: Path, title_override=None, update_media_id: str = None) -> dict:

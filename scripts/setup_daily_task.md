@@ -14,7 +14,7 @@
 ## 自包含任务提示词（定时运行无本会话记忆，必须自包含）
 
 ```
-你在 BioSpark 生物资讯日更产线，工作目录：
+你在 AI For Bios 内容产线，工作目录：
 <PIPELINE_DIR>
 先读 SKILL.md、references/ai4s_editorial_rubric.md、references/ai4s_title_playbook.md、
 references/published_style_baseline.md、references/editorial_voice.md、templates/gzh_themes.md、
@@ -45,25 +45,25 @@ templates/gzh_style.md 与 templates/gongzhonghao_shell.html，再按下面为�
    人物专访仅当确有一位明确人物+足够素材时才选，否则换别的板块。
 6. 按 SKILL.md 跑阶段 2–4 + 5-GZH（从 gongzhonghao_shell.html 复制骨架，含套主题）+ 5-XHS，
    全部写进 drafts/<today>_<slug>/。title.txt 用「板块｜标题」格式。
-   开头观点框不得出现「编者按」或「BioSpark」标签；正文只用真 img，不生成占位版。
+   开头观点框仅放观点正文；正文只用真 img，不生成占位版。
    sources.json 必须写 format_contract=biospark-gzh-2026-09，每图填齐原图溯源字段。
 7. 向 state/topic_history.jsonl 追加一行（append，不重写）：
    {"date":"<today>","slug":"<slug>","section":"<板块>","title":"<标题>","main_url":"<主源>","status":"drafted"}
 8. 运行 `python3 scripts/gzh_publish.py drafts/<today>_<slug>/`，修复所有严格合同错误后，
-   再停在阶段 6 审核闸并生成 REVIEW.md。新稿不得使用 --legacy。
-   绝对不要发布、不要移动到 published/、不要调用任何微信 API / gzh_publish.py --draft-push。
+   完成阶段 6 的 REVIEW.md 与核验。新稿不得使用 --legacy。
+   根据定时任务授权范围决定是否入草稿箱；获准入箱时先查重并回读验收。禁止发布或群发。
 9. 通知我：今天选题 + 双评分 + 国内反查时间 + 属于哪个板块 + 首选标题 + 一句话为什么选它 +
    草稿目录路径 + 审核清单要点。
-   我会在方便时回复 approve / edit / skip。
+   通知中注明本地成稿、已回读草稿或实际阻塞。
 ```
 
 ## 怎么开启
 
-方式一（推荐先演练）：先用一个「近未来一次性」触发（如 5 分钟后）跑一遍，确认能产草稿 + 通知、且确实停在审核闸，再改成每天 cron。
+方式一（推荐先演练）：先用一个「近未来一次性」触发（如 5 分钟后）跑一遍，确认能产草稿 + 通知、且交付符合授权范围，再改成每天 cron。
 
 方式二：直接让我用 scheduled-tasks 建上面的每日任务。
 
 > 开启前请确认：① 这台 Mac 在早 8 点处于开机/唤醒状态（睡眠中定时不触发）；
 > ② Python 依赖已装（playwright/chromium、beautifulsoup4、lxml、Pillow）；
-> ③ 你接受「每天自动生成草稿、等你审核」这个节奏。
+> ③ 明确任务交付范围（本地草稿或自动入箱回读）。
 ```

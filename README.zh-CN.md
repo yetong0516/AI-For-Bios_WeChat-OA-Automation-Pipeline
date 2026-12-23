@@ -1,191 +1,125 @@
-# BioSpark · AI For Bios — 公众号自动化产线
-
-> 一个 [Claude Code Skill](https://code.claude.com/docs/en/skills):输入一个生命科学主题,产出**可审核的双平台内容包**——公众号(WeChat)长图文 **+** 小红书 6 张卡片,然后**停在人工审核闸**。永不自动发布。
-
-**English → [README.md](README.md)**
+# AI For Bios · 公众号内容产线
 
 <div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ai-for-bios/logo-horizontal-dark.png">
+  <img src="assets/ai-for-bios/logo-horizontal-light.png" alt="AI For Bios" width="380">
+</picture>
 
-<img src="assets/biospark-logo.jpg" alt="BioSpark logo" width="108">
+AI × 生命科学 · 前沿研究、产业动态与科研工具
 
-### 📣 关注公众号 **AI For Bios** · BioSpark
+[使用规范](SKILL.md) · [微信贴图设计](references/newspic_design.md) · [品牌规范](references/brand_identity.md) · [English](README.md)
 
-BioSpark ｜ AI For BioScience 专属平台 —— 全球前沿文献解读、行业动态、算法应用与效率工具，汇聚科研灵感，高效探索新知。
-
-**边缘行者（广州）技术有限公司** 出品
-
-<img src="assets/biospark-wechat-qr.jpg" alt="AI For Bios 公众号二维码" width="150">
-
-<sub>微信扫码关注，或搜索 **「AI For Bios」**</sub>
-
-<sub>本仓库这条产线产出的内容，即发布于此公众号。</sub>
-
+<img src="assets/ai-for-bios/wechat-qr.png" alt="AI For Bios 公众号二维码" width="132"><br>
+<sub>微信扫码关注 AI For Bios</sub>
 </div>
 
----
+## 项目简介
 
-## 这是什么
+一条由 Agent 驱动的 AI4S 内容产线，覆盖选题、事实核查、真实图源筛选、中文编辑、移动端排版与微信草稿交付。根据任务制作公众号长文或多页微信贴图，作者统一为 **YeYe**。小红书卡片保留为按需输出。
 
-**BioSpark** 是一条生物 / 生命科学资讯的日更内容产线,由 Agent 读取 [`SKILL.md`](SKILL.md) 驱动。你给它一个主题(或让它自己找当天热点),它跑一条 7 阶段流水线:选题去重 → 候选池与编辑评分 → 多源抓取 → 图片筛选 → 中文写稿与标题工作台 → 双平台渲染 → **人工审核**。审核通过后,只把文章推进公众号**草稿箱**——绝不群发。
+## 近期进展（2026 年 9–12 月）
 
-它服务于科普账号 **「AI For Bios」**,内置了一套打磨出来的规则:产出不端着、不"AI 味"的中文文案,以及能在微信粘贴后不掉格式的内联样式 HTML。
+| 模块 | 当前版本 |
+| --- | --- |
+| 品牌 | 11 月 17 日统一定名 AI For Bios；采用蓝色双核、浅紫胞质标志，配套头像、横竖版 Logo、贴图页眉与关注图。 |
+| 选题 | AI4S 科学重要性 `/10`、微信传播势能 `/16`；核一手来源、发布时间、验证层级和中文媒体覆盖，标题绑定证据。 |
+| 公众号长文 | 固定「往期精选」首行、板块胶囊与观点框紧贴、22px 分节标题、真图与短图注；新增原图字节/截图/PDF 裁图溯源与文风校验。 |
+| 微信贴图 | 从三页扩展为 3–20 页（1080×1440），同一品牌页眉、满版真实原图封面、多图证据组合、结论及科学边界；支持图序、裁切与永久素材回读。 |
+| 线下活动 | 12 月新增活动栏目，速览逐场附通知二维码，专题页介绍不同圆桌、分会和实操。 |
+| 草稿交付 | 已授权任务完成本地核验后自动入箱；全量查重、原 ID 更新、保留后台编辑、写后回读，用户在后台审核与发布。 |
 
-用户说「做贴图」时，还可按需生成 **3 张 1080×1440 微信贴图 + 简短纯文本文案**。
-三张分别是事件封面、关键证据、判断与边界；每张都必须有可溯源真实视觉，不接受纯文字海报。
+近期实践涵盖 Claude Conjectures、Broad SCOUT、Arc Devo、Google DeepMind Science Skills、CELLxGENE Census 等研究/工具，以及国内 AI4S 线下活动合集。稿件、研究记录及后台回读证据保存在本机。
 
-新增的 **AI4S 编辑台** 只增强选题与标题，不改变现有正文风格：
+## 两种微信内容模式
 
-- 分开记录科研价值 `/10` 与微信传播势能 `/16`；
-- 用一手来源、真实验证层级、国内传播反查组成事实闸门；
-- 生成多种不同标题公式，每个数字和高风险结论都绑定证据；
-- 用可执行脚本做排序与 QA，并把“选择、拒绝、改标题、发布表现”追加到编辑反馈台账，供后续回测，而不是用关键词冒充 taste。
+### 公众号长文
+
+`article.md` + `gongzhonghao.html` + `cover_gzh.png`（1800×766）+ `sources.json`。按栏目主题色排版，使用公众号可保留的内联样式。查看[历史排版演示](demo/README.md)和[当前文章模板](templates/gongzhonghao_shell.html)。
+
+### 微信贴图（newspic）
+
+`newspic.json` + 按顺序编号的 3–20 张图片 + 80–180 汉字配文。封面、证据页及结尾按题材组合。每张图均有来源记录，长文与贴图各自独立交付。
+
+<div align="center">
+<table><tr>
+<td align="center"><img src="demo/newspic/showcase-cover.png" alt="满版封面布局" width="220"><br>满版封面</td>
+<td align="center"><img src="demo/newspic/showcase-evidence.png" alt="证据页布局" width="220"><br>证据页</td>
+<td align="center"><img src="demo/newspic/showcase-ending.png" alt="结尾页布局" width="220"><br>结论与边界</td>
+</tr></table>
+</div>
+
+<sub>排版演示取自已公开的 [wechat-newspic-skill](https://github.com/yetong0516/wechat-newspic-skill)，示意数据仅用于演示布局。正式内容使用有溯源的真实素材。</sub>
 
 ## 产线流程
 
 ```mermaid
 flowchart TD
-    A["阶段 0 · 定日期 + 读去重台账"] --> B["阶段 1 · AI4S 编辑台<br/>候选池 → 双评分 → 事实闸门 → 国内时间差"]
-    B --> C["阶段 2 · 多源抓取<br/>site_scraper.py（403 自动回退渲染）"]
-    C --> D["阶段 3 · 图片筛选<br/>尺寸 / 比例 / 关键词规则"]
-    D --> E["阶段 4 · 中文写稿 + 标题工作台<br/>多公式候选 → 证据绑定 → 标题 QA"]
-    E --> F1["阶段 5-GZH · 公众号长图文<br/>内联样式 HTML + 封面 + 套主题"]
-    E --> F2["阶段 5-XHS · 小红书<br/>6 张固定卡片"]
-    F1 --> G["阶段 6 · 人工审核闸<br/>REVIEW.md · 通过 / 修订 / 跳过"]
-    F2 --> G
-    G -->|通过| H["仅推进公众号草稿箱<br/>gzh_publish.py --draft-push（绝不群发）"]
-    G -->|修订 / 跳过| E
+    A[选题去重] --> B[候选双评分与事实核验]
+    B --> C[真实素材与授权记录]
+    C --> D[中文编辑与标题 QA]
+    D --> E[公众号长文]
+    D --> F[微信贴图]
+    D --> I[小红书卡片（按需）]
+    E --> G[本地事实与排版核验]
+    F --> G
+    I --> G
+    G -->|微信制作任务已授权| H[草稿查重 · 创建或原 ID 更新]
+    H --> J[回读正文、封面、图序与唯一性]
+    J --> K[用户后台审核]
 ```
 
-## 演示 —— 看看产出长啥样
+只找选题时停在候选单。涉及微信时，完整查重、后台内容快照保护及写后回读由交付流程编排；`gzh_publish.py` 提供底层校验与草稿 API。真实发布始终由用户在微信后台完成。
 
-想直接看产线产出的效果?**[`demo/`](demo/)** 放了一篇真实的自动排版公众号长图文([HTML 源码](demo/wechat-article-demo.html) + [整页截图](demo/wechat-article-demo.png)),展示板块主题色、6 段学术架构、粘贴不掉格式的内联样式。(第三方配图已替换为占位框。)
-
-![公众号自动排版演示](demo/wechat-article-demo.png)
-
-## 板块与主题色
-
-每篇文章判定为四个板块之一,对应各自的主题色:
-
-| 板块 | 主题色 |
+| 栏目 | 主题色 |
 | --- | --- |
-| 前沿科创 | aqua `#4ecdc4` |
-| 顶刊精读 | orange `#ec7a26` |
-| 人物专访 | indigo `#6366f1` |
-| 工具介绍 | blue `#2563eb` |
+| 前沿科创 | `#4ecdc4` |
+| 顶刊精读 | `#ec7a26` |
+| 人物专访 | `#6366f1` |
+| 工具介绍 | `#2563eb` |
+| 线下活动 | [活动日历版式](references/newspic_events.md) |
 
-## 安装
+## 安装与使用
 
-这是一个 Claude Code Skill,放到 Claude Code 能识别技能的目录即可:
-
-```bash
-# 方式 A —— clone 到你的 Claude 技能目录
-git clone git@github.com:yetong0516/BioSpark_AI-For-Bios_WeChat-OA-Automation-Pipeline.git \
-  ~/.claude/skills/ai4s-pipeline
-
-# 选题评分依赖 references/、examples/ 和 scripts/，不要只复制 SKILL.md
-```
-
-重启 Claude Code,然后用下面的触发词唤起它。
-
-## 配置
-
-1. 复制凭证模板,填入你的公众号密钥:
-
-   ```bash
-   cp secrets/weixin.example.json secrets/weixin.json
-   # 编辑 secrets/weixin.json → appId / appSecret
-   ```
-
-   `secrets/weixin.json` **已被 git 忽略**,绝不能入库。
-   公众号作者统一为 **YeYe**，由 `scripts/gzh_publish.py` 的
-   `DEFAULT_AUTHOR` 设置；旧凭证中的 `author` 字段不再覆盖署名。
-
-2. 把本机的**出口 IP** 加进公众号后台的 IP 白名单
-   (设置与开发 → 基本配置 → IP 白名单)。草稿直推会直连 `api.weixin.qq.com`。
-
-## 依赖
-
-- **Python 3.9+**,含 `requests`、`beautifulsoup4`、`lxml`、`Pillow`
-- **Playwright**(Chromium)—— 用于抓取有 TLS 指纹过滤 / 403 拦截的站点
-- **中文字体** —— 微软雅黑(Microsoft YaHei)或黑体(SimHei),用于卡片 / 封面渲染
+在具有仓库权限的环境中克隆完整目录，作为 Agent 的项目级技能或放进其技能目录。
 
 ```bash
-pip install requests beautifulsoup4 lxml Pillow playwright
-playwright install chromium
+git clone git@github.com:yetong0516/AI-For-Bios_WeChat-OA-Automation-Pipeline.git
+cd AI-For-Bios_WeChat-OA-Automation-Pipeline
+python3 -m pip install requests beautifulsoup4 lxml Pillow playwright 'qrcode[pil]' PyMuPDF
+python3 -m playwright install chromium
 ```
 
-## 使用
-
-触发词(命中任一即激活):`ai4s-xhs`、`生物产线`、`BioSpark`、`公众号`、`小红书产线`、`做一篇`、`产线跑一遍`、`今天的稿子`、`daily draft`。
-
-```
-你:   用 BioSpark 给 AlphaFold3 最新进展做今天的稿子
-Claude:[激活产线]
-       阶段0:读 topic_history 去重 → drafts/2026-06-19_alphafold3-xxx/
-       阶段1:建立候选池 → 科研价值/传播势能双评分 → 事实闸门 → 定题
-       阶段2:并行抓取 Nature / Cell / Broad …
-       阶段3:筛 4 张配图 → images/figures/fig-1..4
-       阶段4:写 article.md + caption + sources.json → 6 条标题 → 标题 QA
-       阶段5:公众号 HTML + 封面;小红书 6 张卡片
-       阶段6:生成 REVIEW.md → 停下,等你审核
-你:   approve
-Claude:记审核日志 + 推进公众号草稿箱(仅草稿)
-```
-
-按需做微信贴图：
+需要 Python 3.9+ 与可用的中文字体。本地出图无需微信凭证。让 Agent 阅读 [SKILL.md](SKILL.md)，例如“找最近 48 小时 AI4S 候选”或“把这篇论文做七页微信贴图”。
 
 ```bash
-# 先按 examples/newspic.example.json 写好 <draft>/newspic.json
+# 长文校验
+python3 scripts/gzh_publish.py <draft>
+# 贴图渲染与校验
 python3 scripts/newspic.py render <draft>
-python3 scripts/gzh_publish.py <draft> --type newspic          # 校验+预览载荷
-python3 scripts/gzh_publish.py <draft> --type newspic --draft-push
+python3 scripts/newspic.py validate <draft>
+# 离线回归测试
+python3 -m unittest discover -s tests -v
 ```
 
-贴图与普通文章复用同一份公众号密钥配置；只改变 `article_type` 和图片素材载荷。
+若要写入微信草稿箱，先复制 `secrets/weixin.example.json` 为本地 `secrets/weixin.json`，配置账号及调用方 IP 白名单。根据 [交付流程](SKILL.md#阶段-6本地审核草稿交付与远端验收) 全量查重和保护后台稿件后，使用 `--draft-push` 或 `--draft-update <media_id>`，贴图加 `--type newspic`。新旧稿均须回读。定时配置见 [setup_daily_task.md](scripts/setup_daily_task.md)。
 
-### 日更模式
+## 主要目录
 
-产线本身不内置定时器。每天早 8:00 出一篇草稿,可由 Claude Code 的 scheduled-tasks 机制驱动 —— 见 [`scripts/setup_daily_task.md`](scripts/setup_daily_task.md)。**定时运行只产草稿 + 通知,永不发布。**
+| 路径 | 用途 |
+| --- | --- |
+| [`scripts/ai4s_topic_editor.py`](scripts/ai4s_topic_editor.py) | 双评分、标题 QA、编辑反馈 |
+| [`scripts/gzh_contract.py`](scripts/gzh_contract.py) | 长文内联样式、图片溯源、文风校验 |
+| [`scripts/newspic.py`](scripts/newspic.py) | 多页贴图渲染、校验、预览载荷 |
+| [`scripts/newspic_events.py`](scripts/newspic_events.py) | 活动日历与二维码 |
+| [`scripts/gzh_publish.py`](scripts/gzh_publish.py) | 微信草稿校验、上传、创建与更新 |
+| [`references/`](references/) · [`templates/`](templates/) | 编辑规范、品牌、版式与来源合同 |
+| [`examples/`](examples/) · [`tests/`](tests/) | 结构示例与离线回归测试 |
 
-## 安全设计
+## 许可与联系
 
-- **永远停在人工审核闸。** 发布只会是你回复 `approve` 之后的人工动作。
-- **只进草稿箱,绝不群发。** approve 只把文章推进公众号草稿箱,群发永不自动化。
-- **原图与样式有硬校验。** 每张图记来源页、原图 URL、授权、像素和 SHA-256；开头框、22px 分节标题和真图结构不再随生成路径改变。
-- **去 AI 味不只靠提示词。** 终稿会检查套话开头、报告腔、机械三段式和超长段落。
-- **贴图拒绝纯文字兜底。** 三张都要有可溯源的论文图、实拍照片或官方平台视觉。
-- **敏感话题谨慎。** 涉及肿瘤 / 临床 / 财经的内容会带免责声明 —— 这是科普,**不构成医疗或投资建议**。
+代码依据 [Business Source License 1.1](LICENSE)，Change Date 为 2030-08-19，Change License 为 Apache 2.0。商业使用授权请联系 [yetong0516@gmail.com](mailto:yetong0516@gmail.com)。内容版权、转载及素材权利见 [COPYRIGHT.md](COPYRIGHT.md)、[NOTICE.md](NOTICE.md)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。运营主体为边缘行者（广州）技术有限公司。
 
-## 目录结构
+运行稿件、内部台账、账号凭证与回读数据保存在本机并由 Git 忽略。历史合同标识兼容既有稿件。
 
-```
-ai4s_pipeline/
-├── SKILL.md                    产线操作规范(技能清单)
-├── THIRD_PARTY_NOTICES.md      开源借鉴与许可 notice
-├── scripts/
-│   ├── ai4s_topic_editor.py    16 分排序、事实闸门、标题 QA
-│   ├── gzh_contract.py          稳定排版、原图溯源与去 AI 味硬校验
-│   ├── newspic.py              微信贴图 JSON→HTML→PNG 与严格校验
-│   ├── site_scraper.py         多源抓取(阶段 2)
-│   ├── screenshot_cards.py     HTML → PNG 卡片 / 封面渲染
-│   ├── gzh_publish.py          公众号草稿校验 + --draft-push
-│   ├── gzh_theme.py            按板块给 HTML 套主题色
-│   ├── fetch_openfig.py        从开放论文页下载原图字节（不截图/不重编码）
-│   └── setup_daily_task.md     日更定时任务配置说明
-├── references/                AI4S 选题、编辑文风、已发布样式基线、开源来源
-├── examples/                  候选、标题与编辑反馈输入示例
-├── tests/                     编辑台单元测试
-├── templates/                  公众号长文、微信贴图与小红书固定视觉合同
-├── state/                      运行台账(去重 / 审核)—— 已 git 忽略
-├── secrets/
-│   └── weixin.example.json     凭证模板(真实 weixin.json 已 git 忽略)
-└── drafts/                     运行产物包 —— 已 git 忽略
-```
-
-## 许可
-
-[Business Source License 1.1](LICENSE) © BioSpark / AI For Bios。第三方开源借鉴见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
-
----
-
-*运行产物(`drafts/`)、凭证(`secrets/weixin.json`)、内部台账(`state/`、`STATUS.md`)已刻意排除在本仓库之外。*
+© 2026 AI For Bios · Based on AI For Bios WeChat OA Automation Pipeline · Licensed under BSL 1.1。[仓库地址](https://github.com/yetong0516/AI-For-Bios_WeChat-OA-Automation-Pipeline)。

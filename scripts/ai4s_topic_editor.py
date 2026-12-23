@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic editorial checks for BioSpark topic and title decisions.
+"""Deterministic editorial checks for AI For Bios topic and title decisions.
 
 The agent/editor supplies evidence-backed judgments. This program validates the
 contract, calculates comparable scores, ranks candidates, and catches common
@@ -480,7 +480,7 @@ def has_blockers(result: Dict[str, Any], command: str) -> bool:
 
 
 def main(argv: Optional[Iterable[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="BioSpark AI4S 选题排序与标题 QA")
+    parser = argparse.ArgumentParser(description="AI For Bios AI4S 选题排序与标题 QA")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     rank_parser = subparsers.add_parser("rank", help="计算 16 分、执行事实闸门并排序")

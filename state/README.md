@@ -2,7 +2,7 @@
 
 - **topic_history.jsonl** — 选题去重台账（append-only，每行一条 JSON）。
   选题前读它、跳过已出现的 `topic_key` / `main_url`；选完追加 `status: drafted`，
-  审核 `approve` 后追加 `status: published`，`skip` 后追加 `status: skipped`。
+  入箱并回读后追加 `draft-created-and-verified` / `draft-updated-and-verified`；实际发布确认后记 `published`，放弃后记 `skipped`。
   字段：`date / topic_key / topic / main_url / source_site / status / slug`。
 
   示例行：
@@ -10,7 +10,7 @@
   {"date":"2026-06-19","topic_key":"alphafold3-rna-binding","topic":"AlphaFold3 预测 RNA 结合位点","main_url":"https://www.nature.com/articles/xxx","source_site":"nature.com","status":"drafted","slug":"alphafold3-rna-binding"}
   ```
 
-- **review_log.md** — 人工审核审计日志（approve/edit/skip 各记一行）。
+- **review_log.md** — 审核、修订、草稿保存与回读审计日志。
 
 - **candidates/** — 每日编辑判断记录（已 git 忽略）：
   - `<date>.input.json`：候选事实、双评分与证据；

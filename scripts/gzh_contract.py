@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BioSpark 公众号成稿合同。
+"""AI For Bios 公众号成稿合同。
 
 这里放「可机器验证」的规则；文案说明放在 templates/gzh_style.md 与
 references/editorial_voice.md。生成端可以变化选题和内容，但不能再随意变更开头框、
@@ -238,8 +238,9 @@ def validate_html_contract(html: str) -> tuple[list[dict], list[dict]]:
         para_ok, para_bad = _has_style(parse_style(paragraph.get("style") if paragraph else ""), {
             "margin": "0", "font-size": "15px", "color": "#333", "line-height": "1.8",
         })
-        forbidden_label = "编者按" in opening.get_text(" ", strip=True) or "BioSpark" in opening.get_text(" ", strip=True)
-        checks.append(_check("开头框只放观点，不放「编者按/BioSpark」标签",
+        opening_text = opening.get_text(" ", strip=True)
+        forbidden_label = "编者按" in opening_text or "BioSpark" in opening_text
+        checks.append(_check("开头框只放观点，不放「编者按」或栏目自称标签",
                              bool(paragraph and para_ok and not forbidden_label),
                              "、".join(para_bad) or ("检出已删标签" if forbidden_label else "")))
         opening_index = direct.index(opening)

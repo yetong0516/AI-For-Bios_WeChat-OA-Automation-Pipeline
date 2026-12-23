@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render and validate BioSpark four-panel WeChat explainers."""
+"""Render and validate AI For Bios four-panel WeChat explainers."""
 
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ def build_html(data: dict) -> str:
   <header><span class="eyebrow">NV-REASON-CT · FOUR FRAMES</span><b>{html.escape(panel["number"])} / 04</b></header>
   <section class="copy"><div class="role-label">{html.escape(panel["role_label"])}</div><h1>{html.escape(panel["title"])}</h1><p>{html.escape(panel["body"])}</p></section>
   {scene_markup(panel["scene"])}
-  <footer><span>{html.escape(panel["note"])}</span><b>BioSpark · AI For Bios</b></footer>
+  <footer><span>{html.escape(panel["note"])}</span><b>AI For Bios</b></footer>
 </article>'''
         cards.append(card)
     return f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
@@ -110,7 +110,7 @@ def render(draft: Path, data: dict) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="BioSpark 公众号四格漫画渲染与校验")
+    parser = argparse.ArgumentParser(description="AI For Bios 公众号四格漫画渲染与校验")
     parser.add_argument("command", choices=("render", "validate"))
     parser.add_argument("draft", type=Path)
     args = parser.parse_args()

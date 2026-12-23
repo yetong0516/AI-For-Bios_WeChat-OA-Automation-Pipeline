@@ -1,8 +1,10 @@
 # Demo · 自动排版演示 / Formatting Showcase
 
-这里放一篇产线**真实产出**的公众号长图文,用来直观展示 BioSpark 的自动排版效果。
+> 历史长文排版样例：保留当时原图和署名，当前新稿以 `templates/gongzhonghao_shell.html` 为准。
 
-This folder holds one **real article** produced by the pipeline, to show what BioSpark's automated WeChat formatting looks like.
+这里放一篇产线**真实产出**的公众号长图文,用来直观展示 AI For Bios 的自动排版效果。
+
+This folder holds one **real article** produced by the pipeline, to show what AI For Bios's automated WeChat formatting looks like.
 
 ## 文件 / Files
 
@@ -28,6 +30,6 @@ The sample topic is a chemically-defined synthetic cell ("SpudCell"). It shows t
 
 ## ⚠️ 关于配图 / About the figures
 
-正文文字与版式是 BioSpark 产线的产出。原文中的 **3 张配图已替换为占位框**——其中两张是第三方论文原图 / 研究者照片,不随本仓库分发;占位框保留了原始图注与来源,以便你看清配图在版式中的位置。真实运行时,产线会按 `sources.json` 里的授权信息填入实际配图。
+正文文字与版式是 AI For Bios 产线的产出。原文中的 **3 张配图已替换为占位框**——其中两张是第三方论文原图 / 研究者照片,不随本仓库分发;占位框保留了原始图注与来源,以便你看清配图在版式中的位置。真实运行时,产线会按 `sources.json` 里的授权信息填入实际配图。
 
 The article text and layout are the pipeline's output. The **3 figures are replaced with placeholders** — two were third-party paper figures / a researcher's portrait and are not redistributed here. Captions retain the original sources so you can see where images sit in the layout. In a real run the pipeline fills in the actual sourced figures.

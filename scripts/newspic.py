@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BioSpark 微信贴图（newspic）确定性渲染与校验。
+"""AI For Bios 微信贴图（newspic）确定性渲染与校验。
 
 newspic.json 是唯一内容源；样式由 templates/newspic_cards.css 固定。
 每篇 3–20 张 1080x1440：事件封面、按题材展开的证据页、收尾。
@@ -472,7 +472,7 @@ def print_result(result: dict):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="BioSpark 微信贴图渲染/校验")
+    parser = argparse.ArgumentParser(description="AI For Bios 微信贴图渲染/校验")
     sub = parser.add_subparsers(dest="command", required=True)
     for command in ("render", "validate"):
         item = sub.add_parser(command)

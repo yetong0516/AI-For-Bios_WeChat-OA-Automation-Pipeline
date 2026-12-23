@@ -1,9 +1,16 @@
+# SPDX-License-Identifier: BSL-1.1
+# Business Source License 1.1 (NOT BUSL-1.1 — the two were briefly confused;
+# the canonical reference is https://mariadb.com/bsl11/, also adopted as
+# "Business Source License 1.1" by the Linux Foundation's SPDX list).
+# This file is the verbatim BSL 1.1 text. See README.md "License" section
+# for the human-readable summary and NOTICE.md for infringement channels.
+
 Business Source License 1.1
 
-Licensor:             BioSpark / AI For Bios
+Licensor:             AI For Bios
                       (边缘行者（广州）技术有限公司)
-Licensed Work:        BioSpark_AI-For-Bios_WeChat-OA-Automation-Pipeline
-                      Copyright (c) 2026 BioSpark / AI For Bios
+Licensed Work:        AI-For-Bios_WeChat-OA-Automation-Pipeline
+                      Copyright (c) 2026 AI For Bios
                       All Rights Reserved.
 Change Date:          2030-08-19
 Change License:       Apache License, Version 2.0
@@ -35,16 +42,15 @@ Additional Use Grant:
     (a) personal learning, self-study, and evaluation;
     (b) non-commercial academic research in a university, hospital,
         or non-profit research institution;
-    (c) contribution back to the upstream BioSpark project
+    (c) contribution back to the upstream AI For Bios project
         (pull requests, issues, documentation, translations);
     (d) non-commercial open-source derivatives that are themselves
         released under the same BSL 1.1 terms and that prominently
-        credit the upstream BioSpark project as required by the
+        credit the upstream AI For Bios project as required by the
         "Notice" section below.
 
   The Licensor may grant additional written licenses on terms of
-  their choosing. Contact: open-source@biospark.example
-  (placeholder — replace before publishing).
+  their choosing. Contact: yetong0516@gmail.com
 
 ===============================================================================
 
@@ -92,11 +98,11 @@ Notice — Required Attribution:
   file, the about page, the article footer, or a visible part of
   the user interface):
 
-      BioSpark · AI For Bios
-      Based on BioSpark WeChat OA Automation Pipeline
-      Copyright (c) 2026 BioSpark / AI For Bios
+      AI For Bios
+      Based on AI For Bios WeChat OA Automation Pipeline
+      Copyright (c) 2026 AI For Bios
       Licensed under BSL 1.1
-      https://github.com/yetong0516/BioSpark_AI-For-Bios_WeChat-OA-Automation-Pipeline
+      https://github.com/yetong0516/AI-For-Bios_WeChat-OA-Automation-Pipeline
 
   Removing, obscuring, or modifying this attribution is a breach
   of this License.

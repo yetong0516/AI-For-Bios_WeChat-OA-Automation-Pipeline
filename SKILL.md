@@ -1,30 +1,27 @@
 ---
 name: ai4s-xhs-pipeline
-description: BioSpark 生物资讯日更产线。输入一个生物/生命科学主题（或让我自动找最新热点），经过新闻搜索 → 多源抓取 → 素材筛选 → 中文写稿 → 双平台产出（公众号长图文 + 小红书6卡片），停在人工审核闸等你点头，再由你手动发布。支持一天一篇定时。触发关键词：ai4s-xhs, 生物产线, BioSpark, 公众号, 小红书产线, 做一篇, 产线跑一遍, 从头做一篇, 今天的稿子, daily draft。
+description: AI For Bios 生命科学与 AI4S 内容产线。搜索最新进展、核实来源、筛选真实素材、生成中文公众号长文或 3–20 页微信贴图，按要求交付。支持候选选题、线下活动速览及独立小红书卡片；完成核验后按授权入公众号草稿箱并回读。
 ---
 
-# ai4s-xhs-pipeline — BioSpark 生物资讯 → 公众号(+小红书) 日更产线
+# AI For Bios — AI4S 资讯与公众号内容产线
 
-> **当前交付规则（用户2026-11-17持续授权）**：用户要求制作的公众号推文或微信贴图完成事实、素材和排版检查后，自动入公众号草稿箱并完整回读，不再停等逐篇提醒或审批。已有稿先回读、保留后台编辑并更新原ID；新稿全量查重后创建。只找候选、只读审核或用户明确说暂不入箱时按指定范围停止。此规则取代下文旧版「阶段6等待approve」「逐篇授权后入箱」要求；仍绝不发布/群发、不生成未要求的平台产物、不把草稿状态记成published。白名单故障保留授权，恢复后直接继续。
+> **当前交付规则（2026-11-17 用户持续授权）**：完成用户要求的长文或贴图并通过事实、素材和排版检查后，自动保存到公众号草稿箱并完整回读。已有稿先回读、保留后台编辑并更新原 ID；新稿先全量查重。只找候选、只读审核或明确暂不入箱时按指定范围停止。绝不发布、群发或把草稿记为 published。故障恢复后沿用原授权续作。
 
 ## 用途
 
-一键从一个生物/生命科学主题，到一份**待人工审核的草稿包**（公众号 + 小红书双产出）：
+输入生命科学或 AI4S 主题，也可自动建立最新候选池。按请求选择一种交付模式：
 
-- **输入**：一个生物主题（中/英文均可），或不提供主题（自动搜索最近 7 天热点）
-- **输出**：`drafts/<date>_<slug>/` 完整草稿包
-  - **公众号**：`gongzhonghao.html`（全内联样式，可粘贴）+ `gongzhonghao.md`（md 备份）+ `cover_gzh.png`（900×383 封面）
-  - **小红书**：`card-1.png` ~ `card-6.png`（1080×1440 @2x，3:4 竖版）+ `caption.txt`
-  - **微信贴图（按需）**：`newspic-01.png` 起按顺序编号（3–20 张，1080×1440）+ `newspic.json` 短文案
-  - **共用**：`article.md`（中文长文）+ `images/figures/fig-*.jpg`（配图）+ `sources.json`（溯源）+ `REVIEW.md`（审核清单）
-- **关键**：产线在阶段 6 **停下来等人工审核**，绝不自动发布。
+- **公众号长文**：`gongzhonghao.html`（内联样式）、`gongzhonghao.md`、`cover_gzh.png`（1800×766）。
+- **微信贴图**：`newspic.json`、`newspic-01.png` 起编号的 3–20 张 1080×1440 图、纯文本配文。线下活动提供速览与专题页。
+- **小红书（仅按明确要求）**：6 张 3:4 竖版卡片及 `caption.txt`。
+- 每种制作任务均保留实际来源、图片授权、`sources.json` 和 `REVIEW.md`；需要长文时写 `article.md`。
 
 ## 触发条件
 
 满足任一即使用：
 
 1. 用户要求做生物/生命科学相关的公众号或小红书内容
-2. 提到关键词：`ai4s-xhs`、生物产线、BioSpark、公众号、小红书产线、做一篇、产线跑一遍、从头做一篇、今天的稿子
+2. 提到关键词：`ai4s-xhs`、生物产线、AI For Bios、公众号、小红书产线、做一篇、产线跑一遍、从头做一篇、今天的稿子
 3. 用户给出一个生物主题，要求生产内容
 4. 由每日定时任务触发（见「日更模式」）
 5. 用户明确说「做贴图」、「贴图模式」、「小绿书」或 `newspic`；也可从已完成长文按需派生。
@@ -36,7 +33,7 @@ description: BioSpark 生物资讯日更产线。输入一个生物/生命科学
 
 ---
 
-## 产线流程（阶段 1–4 共享，阶段 5 分叉双平台，阶段 6 审核闸）
+## 产线流程（阶段 1–4 共享，阶段 5 按要求选择模式，阶段 6 核验与草稿交付）
 
 每次生成前必读：
 
@@ -136,7 +133,7 @@ description: BioSpark 生物资讯日更产线。输入一个生物/生命科学
 
 ### 阶段 4：中文内容生产（共用底稿）
 
-**目标**：基于英文原文写中文稿，供公众号和小红书共用。
+**目标**：基于英文原文写中文稿，供本次指定的输出模式使用。
 
 #### 4a. 中文长文稿 `article.md`
 
@@ -151,7 +148,7 @@ description: BioSpark 生物资讯日更产线。输入一个生物/生命科学
 - 结尾留一个具体问题，不写「总结」
 - 字数 1500-2500 字
 
-#### 4b. 小红书文案 `caption.txt`
+#### 4b. 小红书文案（仅按要求） `caption.txt`
 
 - 3-5 句话概括核心发现
 - 带 5-8 个话题标签（#AI4Science #生物 #领域标签 ...）
@@ -220,13 +217,13 @@ description: BioSpark 生物资讯日更产线。输入一个生物/生命科学
    [`templates/gzh_style.md`](templates/gzh_style.md) 添加需要的引语/数据卡组件。
 2. 固定结构：顶部灰色「往期精选」小字 → 板块胶囊 → **无标签开头观点框** → 正文 → 3-7 个「两位序号 + 22px H2」分节
    → 具体留言问题卡 → 来源页脚。
-3. 开头框内只放一至两句判断。**不出现「编者按」或「BioSpark」标签**。
+3. 开头框内只放一至两句判断。**框内仅保留观点，不放栏目自称标签**。
 4. 每张配图固定放真 `<img src="images/figures/fig-N.ext" ...>`。数量必须等于
    `images/figures/` 里的图数；不再生成占位 div 版。
 5. 正文最前面固定放灰色小字「往期精选，期待你的关注」；只保留文字，不放假卡片。需要时在微信编辑器给它补真实文章内链。
 6. 板块胶囊与开头观点框必须贴紧，不得出现白色空带；按 `gzh_style.md` 使用零行高容器和 `margin-bottom:-1px`。
 7. **结尾互动话题卡**：针对本文抛一个具体、有张力的讨论问题，引导评论。
-8. 末尾必带「来源页脚」，列主源（与 sources.json 一致）。
+8. 末尾必带「来源页脚」，列主源（与 sources.json 一致），保留简短 AI 辅助生成说明与 AI For Bios 署名。
 9. 不用 emoji；**统一用青绿 aqua 基准色书写**（`#4ecdc4` 及其浅色调），主题在 5G-e 一步切换。中性色：`#1a1a1a / #333 / #666 / #888 / #f8f9fa`。
 
 #### 5G-b. 写预览版 `gongzhonghao_preview.html`（可选）
@@ -246,11 +243,12 @@ description: BioSpark 生物资讯日更产线。输入一个生物/生命科学
 - **前沿科创**（前沿技术/工具/产业突破）→ `aqua`
 - **顶刊精读**（单篇顶刊论文深读）→ `orange`
 - **人物专访**（以人/团队为主角）→ `indigo`
+- **工具介绍**（科研工具与实际用法）→ `blue`
 
 正文顶部放对应**板块标签**（见 gzh_style.md §1），然后切主题：
 
 ```bash
-python3 scripts/gzh_theme.py drafts/<date>_<slug>/ --theme <aqua|orange|indigo>
+python3 scripts/gzh_theme.py drafts/<date>_<slug>/ --theme <aqua|orange|indigo|blue>
 ```
 
 （一步把正文 + 封面 HTML 的主色整体换掉；aqua 则原样不变。）
@@ -274,7 +272,7 @@ python3 scripts/screenshot_cards.py \
 
 公众号作者统一为 **YeYe**，由 `scripts/gzh_publish.py` 的 `DEFAULT_AUTHOR` 定义。
 新稿、原稿更新和推送后作者核验均使用这个值；旧凭证中的 `author` 不再覆盖署名。
-正文需要整理署名时也使用 YeYe；BioSpark 仍是项目/品牌名，原图作者和历史回读证据保持原记录。
+正文整理署名使用 YeYe；对外品牌统一为 AI For Bios。历史来源及回读证据保留原记录。
 
 ```bash
 python3 scripts/gzh_publish.py drafts/<date>_<slug>/              # 严格校验稳定样式+原图+文风
@@ -287,9 +285,9 @@ python3 scripts/gzh_publish.py drafts/<date>_<slug>/ --draft-push # 校验通过
 
 ---
 
-### 阶段 5-XHS：小红书卡片生成（保持原样）
+### 阶段 5-XHS：小红书卡片生成（仅用户要求时）
 
-**目标**：生成 6 张图文并茂的小红书卡片。**此路径与旧版完全一致，未改动。**
+**目标**：生成 6 张图文并茂的小红书卡片。作为独立可选输出。
 
 #### 5X-a. 卡片结构（固定 6 张）
 
@@ -344,7 +342,7 @@ python3 scripts/screenshot_cards.py drafts/<date>_<slug>/_cards.html --out draft
    python3 scripts/newspic.py validate drafts/<date>_<slug>
    ```
 
-6. 向用户展示全部本地预览，停在审核闸。用户确认后才推草稿箱：
+6. 检查全部本地成图、裁切、图源及图序。按第 6 阶段预检后，依持续授权入草稿箱：
 
    ```bash
    python3 scripts/gzh_publish.py drafts/<date>_<slug> --type newspic --draft-push
@@ -353,7 +351,7 @@ python3 scripts/screenshot_cards.py drafts/<date>_<slug>/_cards.html --out draft
    ```
 
 `newspic` 复用现有公众号 `AppID/AppSecret`，但图片必须逐张上传为永久素材。
-创建/更新后必须 `draft/get` 回读类型、标题、短文案、数量和顺序。
+创建/更新后必须 `draft/get` 回读类型、标题、短文案、数量、顺序、封面裁切、留言配置；逐张核对远端成图与本地图包。提交作者 YeYe；接口未返回作者时记录缺失。
 结果不确定时先查草稿箱，不得直接重建。
 
 **产物**：`newspic.json` + `newspic.html` + 顺序编号的 `newspic-*.png` +
@@ -361,44 +359,19 @@ python3 scripts/screenshot_cards.py drafts/<date>_<slug>/_cards.html --out draft
 
 ---
 
-### 阶段 6：人工审核闸 ⭐新增（必须停在这里）
+### 阶段 6：本地审核、草稿交付与远端验收
 
-**目标**：产线在此**停下**，把草稿包交给人工审核，**绝不自动发布、绝不移动到 `published/`、绝不调用任何发布 API**。
+1. 生成 `REVIEW.md`，检查事实口径、图源、标题、成图与移动端排版。向 `state/topic_history.jsonl` 追加 `drafted`，保留原有记录。仅选题阶段不标成稿。
+2. **远端预检**：全量读取 `draft/batchget`，检查同名同题与已发布记录（只读）。已有草稿先 `draft/get`，保存当前快照并合并保留后台编辑；明确新独立稿与更新原稿的对应关系。写入前再次核对快照，发现并发编辑时先协调内容。已有原 ID 走 `--draft-update`。
+3. `gzh_publish.py` 提供底层校验、上传及草稿创建/更新；完整查重、后台编辑保护、长文回读、图像原字节与唯一性验收由交付流程编排完成。使用上述预检再调用 `--draft-push` 或 `--draft-update`。只读发布列表用于核验，禁止调用发布或群发接口。贴图独立交付工具也可参见 [wechat-newspic-skill](https://github.com/yetong0516/wechat-newspic-skill)。
+4. **写后回读**：`draft/get` 核对标题、作者（贴图未返回则如实记录）、封面、内容、图片及图序、关键事实。完整草稿列表核对同题同名唯一，只读发布列表核对 `published=false`。贴图需复核原尺寸/字节、裁切和二维码。保留脱敏核验记录；状态不确定时先回读，避免重复创建。
+5. 在 `state/review_log.md` 与 `state/topic_history.jsonl` 追加实际状态（例如 `draft-created-and-verified`、`draft-updated-and-verified`、白名单阻塞）。仅在确认用户实际发布后记录 `published`，同步实际结果。最后提供稿件、封面/图片总览、来源、验证状态及本地路径。
 
-#### 6a. 生成 `REVIEW.md`
-
-在 `drafts/<date>_<slug>/REVIEW.md` 写审核清单（模板见下「REVIEW.md 模板」）。
-
-#### 6b. 追加历史
-
-向 `state/topic_history.jsonl` 追加一行（**append，不要重写整个文件**）：
-```json
-{"date":"<date>","topic_key":"<key>","topic":"<中文主题>","main_url":"<主源URL>","source_site":"<域名>","status":"drafted","slug":"<slug>"}
-```
-
-#### 6c. 向用户呈现（轻量，一屏内）
-
-1. 一句话摘要：选题 + `Scientific Importance /10` + `WeChat Viral Potential /16` + 为何选它 + 主源 URL + 国内反查时间
-2. 用 Read 内联预览 `cover_gzh.png`、`card-1.png`、`card-4.png`
-3. 首选标题及另外 2 条不同公式候选 + 公众号正文前 ~200 字 + 小红书 caption
-4. 打开提示：在浏览器打开 `drafts/<date>_<slug>/gongzhonghao_preview.html`（看真图）
-5. `REVIEW.md` 路径
-6. 末尾一句：**回复「approve」发布 / 「edit: …」修改 / 「skip」放弃今天这条**
-
-#### 6d. 审核循环
-
-- **approve** → ① **立即自动推草稿箱**：`python3 scripts/gzh_publish.py <draft> --draft-push`（默认动作，别问、别让用户复制粘贴；不改动本机代理/梯子状态）；成功后把返回的 draft media_id 报给用户；② 向 `state/review_log.md` 追加一行（日期/slug/approved/备注）；③ 向 `topic_history.jsonl` 追加 `status:"published"` 一行；④ 用下方反馈命令追加 `decision:"published"`；⑤ 提醒用户：草稿箱已就绪，去后台核对后手动点「发布」；如需往期文章，只给固定灰色小字插真实公众号内链、不放假卡片；发布后把目录移到 `published/`。仅当 `--draft-push` 报错（如 IP 白名单/凭证）才如实报告、把本地草稿留着。
-- **edit: <说明>** → 只就地重生成受影响产物（如只改标题就只改 html/cover），更新 `REVIEW.md`，重新呈现 6c。向 `review_log.md` 记 `edit`；若涉及选题或标题判断，追加 `selected` 或 `title_edited` 反馈并保留用户原始理由。
-- **skip** → 草稿留在 `drafts/`；向 `topic_history.jsonl` 追加 `status:"skipped"`（明天不再选它），并追加 `decision:"rejected"` 反馈。
-
-编辑反馈用 [`examples/ai4s_editorial_feedback.example.json`](examples/ai4s_editorial_feedback.example.json) 的结构，append-only 写入：
+用户要求修订时，仅重生成受影响的产物并在保护后台编辑的前提下更新对应 ID。用户说 skip 时保留历史稿件并追加 skipped。编辑反馈按 `examples/ai4s_editorial_feedback.example.json` 追加，真实发布后才记录 `published` 或 `outcome`：
 
 ```bash
-python3 scripts/ai4s_topic_editor.py feedback <feedback.json> \
-  --ledger state/editorial_feedback.jsonl
+python3 scripts/ai4s_topic_editor.py feedback <feedback.json> --ledger state/editorial_feedback.jsonl
 ```
-
-文章发布 24h / 72h 后可用 `decision:"outcome"` 回填阅读、点赞、分享和新增关注，用真实结果校准 taste。没有数据就不编。
 
 #### REVIEW.md 模板
 
@@ -413,14 +386,14 @@ python3 scripts/ai4s_topic_editor.py feedback <feedback.json> \
 - [ ] 正文 1500-2500 字，已通过 `gzh_publish.py` 去 AI 味硬校验
 - [ ] 数字/人名/引语与原文一致（核对 sources.json）
 - [ ] 配图 fig-1..N 已就绪；至少 1 张 source_original；每图 URL/授权/SHA-256/像素齐全
-- [ ] 开头观点框样式固定，框内无「编者按」或「BioSpark」标签
+- [ ] 开头观点框样式固定，框内无栏目自称标签
 - [ ] cover_gzh.png 主题相符、文字清晰
 - [ ] 结尾互动话题卡：问题具体、能引发讨论
 - [ ] 自动 HTML 最前面有灰色小字「往期精选，期待你的关注」，且没有假卡片
 - [ ] 板块胶囊与开头观点框贴紧，无白色空带
 - [ ] 浏览器打开 gongzhonghao.html，真图、序号、22px H2 与段落缩进正常
 
-## 小红书
+## 小红书（仅用户要求时）
 - [ ] card-1 封面正常、标题准确
 - [ ] card-4 数据正确
 - [ ] 6 张卡片中文渲染无方块
@@ -434,40 +407,29 @@ python3 scripts/ai4s_topic_editor.py feedback <feedback.json> \
 - [ ] 每张都有真实视觉主体，无纯文字卡，尺寸均为 1080×1440
 - [ ] 标题 12-24 字符，短文案 80-180 个汉字，带原文 URL 和 2-4 个标签
 - [ ] 首张为事件封面，中间按证据分页，末张收尾，编号、顺序和图注可读
-- [ ] 已展示本地预览；未经确认不推草稿箱
+- [ ] 全部图片已检查；按授权保存并完成远端回读
 
-回复「approve」发布 / 「edit: …」修改 / 「skip」放弃今天这条
+按实际状态记录本地核验、草稿回读或交付阻塞。
 ```
 
 ---
 
 ## 日更模式（一天一篇）
 
-由定时任务每天触发，**自包含**地跑一遍阶段 0–6，产出一份草稿后**停在阶段 6**，发通知给用户。
-**定时跑只产草稿 + 通知，永不发布**——发布永远是用户审核后的独立人工动作。
-
-定时任务提示词要点（详见 `scripts/setup_daily_task.md` 若存在，或下方）：
-1. 读 `state/topic_history.jsonl` 去重
-2. 建候选池，执行 16 分排序、事实闸门和国内时间差反查，选一个**新**主题
-3. 在写稿前完成多公式标题工作台并通过事实绑定 QA
-4. 跑阶段 2–4 + 5-GZH + 5-XHS 写进 `drafts/<today>_<slug>/`
-5. 追加历史 `status: drafted`
-6. **停在审核闸**，生成 `REVIEW.md`，不发布、不移 published、不调 API
-7. 通知用户：选题双评分 + 一句为何 + 首选标题 + 草稿路径 + 审核清单
-
----
+由外部定时任务触发。读取最新历史、选题评分并按任务指定的模式产出，完成第 6 阶段后通知用户；只有任务已获授权自动入箱时写草稿箱。详见 [定时配置说明](scripts/setup_daily_task.md)。
 
 ## 关键约束
 
 ### 网络环境
-本机 curl/openssl 无法直接访问部分外网（TLS 指纹过滤），但 playwright/Chromium 可以。scraper 的 `--render auto` 已处理（静态 403 自动回退渲染）。
 
-### 公众号发布（当前模式：approve 后自动直推草稿箱）
-- **凭证已配齐**（`secrets/weixin.json` 有 appId/appSecret，用户已把真实/节点 IP 加进公众号白名单、并把 `api.weixin.qq.com` 设为 FlClash 直连）。所以 **approve 的默认动作就是自动 `gzh_publish.py --draft-push`**，一步把封面+正文配图上传、创建草稿，落到后台草稿箱。**不要**再让用户复制粘贴 HTML、也不要打印手动清单——那是旧模式，已废弃。
-- `--draft-push` 会自动上传正文真 `<img>` 并替换成微信 URL；新稿不再使用 `【图N】` 占位。
-- **绝不碰梯子**：直推靠 FlClash 直连规则，梯子开着就能成，禁用 `scripts/push_wechat.sh`（它会关梯子）。见 memory [[never-touch-proxy]]。
-- **可选的人工编辑**：固定保留「往期精选，期待你的关注」灰色小字；如需往期文章，用「超链接→公众号文章」给这行文字插真实内链，不放假卡片。
-- 后备：仅当 `--draft-push` 失败（IP 白名单/凭证/网络）才如实报告，把本地草稿留着让用户定夺；手动复制粘贴只作应急后备，**不作默认**。
+抓取器的 `--render auto` 在静态请求失败时回退浏览器渲染。禁止修改系统代理或 VPN；`scripts/push_wechat.sh` 已禁用。
+
+### 微信交付
+
+- 凭证在本机 `secrets/weixin.json`，真实内容禁止入库；先配置公众号 IP 白名单。
+- `--draft-push` 自动上传真实正文图，替换为微信 URL。更新前查重、保护后台编辑，写后完成第 6 阶段回读。
+- 需要往期文章时，给首行灰色小字插真实公众号内链。
+- 白名单、凭证、网络或回读故障时保留本地成稿及核验记录，恢复后继续，禁止重复建稿。
 
 ### 图片质量
 优先真实照片/显微图/实验图，拒绝明显 AI 生成图；每图需标来源；封面必须有全幅配图。
@@ -490,7 +452,7 @@ ai4s_pipeline/
 │   ├── site_scraper.py           多源抓取（阶段2）
 │   ├── screenshot_cards.py       卡片/封面截图（支持 --width/--height/--name）
 │   ├── newspic.py                微信贴图 JSON 合同、HTML/PNG 渲染与校验
-│   └── gzh_publish.py            公众号草稿校验 + 手动发布清单（不碰 API）
+│   └── gzh_publish.py            公众号草稿校验、上传、创建/更新
 ├── references/
 │   ├── ai4s_editorial_rubric.md  AI4S 选题双评分与事实闸门
 │   ├── ai4s_title_playbook.md    AI4S 标题公式与证据绑定
@@ -537,17 +499,9 @@ ai4s_pipeline/
 
 ## 示例调用
 
-```
-用户: 用 BioSpark 给 AlphaFold3 最新进展做今天的稿子
-AI:   [触发 ai4s-xhs-pipeline]
-      阶段0: 读 topic_history.jsonl 去重 → 确定 drafts/2026-06-19_alphafold3-xxx/
-      阶段1: WebSearch → 找到 Nature 报道 ...
-      阶段2: 并行抓取 Nature/Cell/Broad ...
-      阶段3: 筛 4 张配图 → images/figures/fig-1..4
-      阶段4: 写 article.md + caption + sources.json
-      阶段5-GZH: 写 gongzhonghao.html（内联样式）+ 封面 → gzh_publish.py 校验
-      阶段5-XHS: 写 _cards.html → 6 张卡片 → 质量检查
-      阶段6: 生成 REVIEW.md，追加历史 drafted，呈现预览 → 停下等审核
-      用户: approve
-      AI:   记 review_log + 历史 published + 打印手动发布清单
-```
+- 「找美国近 48 小时的 AI4S 前沿，给我十条候选」：阶段 0–1，提供核验后的选题单。
+- 「把选中的论文做一篇公众号推文」：长文、封面、核验、按授权入草稿箱并回读。
+- 「把这篇论文做微信贴图」：真实图证据分页、正文配文、逐页核验、按授权入箱并回读。
+- 「整理近期国内 AI4S 线下活动」：活动通知、嘉宾、地点、扫码速览与专题页，遵循活动专用合同。
+
+历史 JSON 的 `biospark-*` 合同 ID 保留用于兼容既有稿件；新稿的可见品牌和署名均按当前规范。

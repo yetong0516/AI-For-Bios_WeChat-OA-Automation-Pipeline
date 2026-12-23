@@ -70,7 +70,7 @@
 放在板块标签之后、第一段正文之前。用一至两句给出一个可核验的判断：真正的看点、
 证据边界或容易被夸大的地方。不复述标题，不写口号。
 
-**按用户最新要求，删除「编者按 · BioSpark」。** 框内只有观点正文，不再放任何栏目自称标签。
+**框内只有观点正文，不放编者按或栏目自称标签。**
 
 ```html
 <section style="margin:0 0 24px;padding:16px 18px;background:#f0fbfa;border-left:4px solid #4ecdc4;border-radius:0 8px 8px 0;">
@@ -233,6 +233,19 @@
   <div style="margin-top:10px;color:#aaa;">本文由 YeYe 整理，仅作学术科普。</div>
 </section>
 ```
+
+## 8.5 AI 辅助生成与署名
+
+新稿在来源页脚后保留简短、可见的 AI 辅助生成说明和品牌归属。使用下列内联样式，`gzh_theme.py` 只负责换色，不自动追加旧品牌页脚。人工审核通过后再由编辑决定是否发布。
+
+```html
+<div style="margin:16px 0 0;font-size:12px;color:#888;line-height:1.75;">
+  <div>本文由 AI 辅助生成，YeYe 整理。</div>
+  <div>AI For Bios · 公众号</div>
+</div>
+```
+
+代码与内容版权、授权联系见 [LICENSE](../LICENSE)、[COPYRIGHT.md](../COPYRIGHT.md) 和 [NOTICE.md](../NOTICE.md)。
 
 ---
 

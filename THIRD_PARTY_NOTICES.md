@@ -2,7 +2,7 @@
 
 ## bigpeng-hot-gzh
 
-Portions of the BioSpark AI4S title playbook are adapted from:
+Portions of the AI For Bios AI4S title playbook are adapted from:
 
 <https://github.com/BigPengSays/bigpeng-hot-gzh>
 

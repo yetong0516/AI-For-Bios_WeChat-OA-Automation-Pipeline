@@ -1,4 +1,4 @@
-# BioSpark AI4S 标题工作台
+# AI For Bios AI4S 标题工作台
 
 只在选题已经通过事实闸门、准备确定公众号标题时读取。不要用标题反过来扭曲论文结论。
 
@@ -94,4 +94,4 @@ python3 scripts/ai4s_topic_editor.py titles state/candidates/<date>.titles.input
   --strict
 ```
 
-用户改过首选标题时，不要只覆盖文件。把修改前后标题和理由按 `examples/ai4s_editorial_feedback.example.json` 追加到 `state/editorial_feedback.jsonl`，这正是 BioSpark 自己的 taste 训练数据。
+用户改过首选标题时，不要只覆盖文件。把修改前后标题和理由按 `examples/ai4s_editorial_feedback.example.json` 追加到 `state/editorial_feedback.jsonl`，这正是 AI For Bios 自己的 taste 训练数据。

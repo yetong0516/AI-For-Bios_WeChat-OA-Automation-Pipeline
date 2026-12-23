@@ -62,7 +62,7 @@ python3 scripts/comic_panels.py validate drafts/<date>_<slug>
 - `asset_type: biospark_explainer`
 - `retrieval_method: biospark-render`
 - `basis_source_urls`: 非空
-- `credit: BioSpark，依据论文事实绘制`
+- `credit: AI For Bios，依据论文事实绘制`
 
 可见图注仍只写一句 `图N｜具体说明`；来源、授权与绘制依据只保存在 `sources.json`。
 
