@@ -81,10 +81,10 @@ flowchart TD
 
 ## 安装与使用
 
-在具有仓库权限的环境中克隆完整目录，作为 Agent 的项目级技能或放进其技能目录。
+从 GitHub 克隆完整目录，作为 Agent 的项目级技能或放进其技能目录。
 
 ```bash
-git clone git@github.com:yetong0516/AI-For-Bios_WeChat-OA-Automation-Pipeline.git
+git clone https://github.com/yetong0516/AI-For-Bios_WeChat-OA-Automation-Pipeline.git
 cd AI-For-Bios_WeChat-OA-Automation-Pipeline
 python3 -m pip install requests beautifulsoup4 lxml Pillow playwright 'qrcode[pil]' PyMuPDF
 python3 -m playwright install chromium

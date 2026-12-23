@@ -71,10 +71,10 @@ Article themes include 前沿科创 (aqua `#4ecdc4`), 顶刊精读 (orange `#ec7
 
 ## Installation and usage
 
-Clone the complete working tree in an environment with repository access. Point your agent at [SKILL.md](SKILL.md) or install it in the agent's skills directory.
+Clone the complete working tree from GitHub. Point your agent at [SKILL.md](SKILL.md) or install it in the agent's skills directory.
 
 ```bash
-git clone git@github.com:yetong0516/AI-For-Bios_WeChat-OA-Automation-Pipeline.git
+git clone https://github.com/yetong0516/AI-For-Bios_WeChat-OA-Automation-Pipeline.git
 cd AI-For-Bios_WeChat-OA-Automation-Pipeline
 python3 -m pip install requests beautifulsoup4 lxml Pillow playwright 'qrcode[pil]' PyMuPDF
 python3 -m playwright install chromium
