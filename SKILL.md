@@ -186,7 +186,7 @@ description: AI For Bios 生命科学与 AI4S 内容产线。搜索最新进展�
 
 事实和正文结构确定后，读取 [`references/ai4s_title_playbook.md`](references/ai4s_title_playbook.md)：
 
-1. 默认生成 6 条标题，至少覆盖 4 种不同公式，不做同义改写；
+1. 默认生成 6 条标题，至少覆盖 4 种不同公式，不做同义改写。贴图候选输入在顶层设置 `"article_type": "newspic"`。微信贴图的全部候选、主标题、封面及内页标题统一用陈述句。写清可核实的事实、结果或限制。访谈标明说话人，保留不确定性。禁止用设问、反问或省略问号的问句吸引点击。
 2. 每条绑定 `sources.json` 中可核验的证据编号，并写明正文必须兑现什么；
 3. 包含“首次、唯一、治愈、完全未知、自主完成”等词时，写 `risk_note` 限定范围；
 4. 按 [`examples/ai4s_titles.example.json`](examples/ai4s_titles.example.json) 保存为 `state/candidates/<date>.titles.input.json`；
@@ -198,7 +198,7 @@ description: AI For Bios 生命科学与 AI4S 内容产线。搜索最新进展�
      --strict
    ```
 
-6. 只把通过 QA 的首选标题写入 `title.txt`，并保持后续 `板块｜标题` 格式。QA 检查表达和证据绑定，最终首选仍由编辑判断。
+6. 只把通过 QA 的首选标题写入 `title.txt`，长文保持 `板块｜标题` 格式。贴图另按 5-NEWSPIC 核对各页标题。
 
 **产物**：`article.md` + `caption.txt` + `sources.json` + 标题候选/QA 记录 + `title.txt`
 
@@ -333,11 +333,14 @@ python3 scripts/screenshot_cards.py drafts/<date>_<slug>/_cards.html --out draft
 2. 基于 `article.md` 和 `sources.json` 写 `newspic.json`；可从
    [`examples/newspic.example.json`](examples/newspic.example.json) 复制结构。
 3. 按题材确定页数（3–20 张）：`cover` 事件封面、一个或多个 `evidence` 证据页、`boundary` 收尾。
-   每页讲清一个问题，主图与并排图都必须引用 `sources.json.images` 中有溯源的真实视觉；禁止纯文字卡。
-4. 标题 12-24 字符；发布文案 80-180 个汉字，必须带原文 URL 和 2-4 个标签。
-5. 渲染与校验：
+   每页讲清一项事实或有明确归属的观点，主图与并排图都必须引用 `sources.json.images` 中有溯源的真实视觉；禁止纯文字卡。
+4. 主标题 12–24 字符。按[标题工作台](references/ai4s_title_playbook.md)逐页核对陈述与证据。配文用事实开篇，80–180 个汉字，附原文 URL 和 2–4 个标签。
+5. 新写或改写标题时，用第 4d 步的候选文件检查全部成稿标题。逐条复核事实后渲染。仅回读或复用已审稿件时，保留原有文字。
 
    ```bash
+   python3 scripts/ai4s_topic_editor.py titles state/candidates/<date>.titles.input.json \
+     --newspic drafts/<date>_<slug>/newspic.json \
+     --json-output state/candidates/<date>.titles.checked.json --strict
    python3 scripts/newspic.py render drafts/<date>_<slug>
    python3 scripts/newspic.py validate drafts/<date>_<slug>
    ```
@@ -404,6 +407,7 @@ python3 scripts/ai4s_topic_editor.py feedback <feedback.json> --ledger state/edi
 - [ ] 与历史选题无重复（topic_history.jsonl）
 
 ## 微信贴图（仅用户要求时）
+- [ ] 主标题、封面和每个内页标题都是有证据的陈述句，观点注明归属。仅去掉问号不合格。
 - [ ] 每张都有真实视觉主体，无纯文字卡，尺寸均为 1080×1440
 - [ ] 标题 12-24 字符，短文案 80-180 个汉字，带原文 URL 和 2-4 个标签
 - [ ] 首张为事件封面，中间按证据分页，末张收尾，编号、顺序和图注可读

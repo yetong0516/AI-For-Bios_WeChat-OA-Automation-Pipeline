@@ -37,6 +37,8 @@ Recent production includes Claude Conjectures, Broad SCOUT, Arc Devo, Google Dee
 
 **WeChat newspic.** `newspic.json`, 3–20 ordered 1080×1440 PNGs, and concise plain-text copy. Pages follow the subject and evidence.
 
+Use declarative headlines for the post, cover, and every page. The [headline checks](scripts/newspic_titles.py) run during validation, rendering, and draft preparation. They flag common questions and teaser phrases. Editors still check the underlying evidence, attribution, and uncertainty.
+
 <div align="center">
 <table><tr>
 <td align="center"><img src="demo/newspic/showcase-cover.png" alt="Full-bleed cover layout" width="220"><br>Cover</td>

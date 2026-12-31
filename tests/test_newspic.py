@@ -64,7 +64,7 @@ def make_draft(root: Path):
              "headline": "真实序列数据\n变成搜索入口", "kicker": "NATURE · DATA SEARCH",
              "credit": "Example Authors · Fig.1", "focal_point": {"x": .5, "y": .5}},
             {"role": "evidence", "image": "images/figures/fig-2.png",
-             "headline": "它索引了什么", "stat": "140+ TB",
+             "headline": "索引覆盖公开单细胞原始数据", "stat": "140+ TB",
              "stat_label": "公开单细胞原始数据", "note": "数据覆盖多个样本与物种。",
              "credit": "Example Authors · Fig.2", "focal_point": {"x": .5, "y": .5}},
             {"role": "boundary", "image": "images/figures/fig-3.png",
@@ -79,6 +79,18 @@ def make_draft(root: Path):
 
 
 class NewspicContractTests(unittest.TestCase):
+    def test_questions_stop_render_before_writing_output(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            draft = Path(tmpdir)
+            data = make_draft(draft)
+            data["cards"][1]["headline"] = "它索引了什么"
+            (draft / "newspic.json").write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(NEWSPIC.NewspicError, "第 2 页标题"):
+                NEWSPIC.render_newspic(draft)
+            self.assertFalse((draft / "newspic.html").exists())
+            with self.assertRaisesRegex(NEWSPIC.NewspicError, "第 2 页标题"):
+                NEWSPIC.preview_payload(data)
+
     def test_valid_source_contract_passes_before_render(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             draft = Path(tmpdir)
@@ -165,6 +177,18 @@ class Utf8WechatSession:
 
 
 class NewspicPublishTests(unittest.TestCase):
+    def test_title_override_checked_before_account_access(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            draft = Path(tmpdir)
+            data = make_draft(draft)
+            for n, filename in enumerate(NEWSPIC.output_files(data)):
+                Image.new("RGB", NEWSPIC.CANVAS_SIZE, (n, 100, 100)).save(draft / filename)
+            with mock.patch.object(PUBLISH, "_load_creds") as creds:
+                with self.assertRaisesRegex(PUBLISH.WeixinError, "主标题含问句"):
+                    PUBLISH.draft_push_newspic(draft, title_override="这些单细胞数据究竟来自哪里？")
+                creds.assert_not_called()
+            self.assertEqual(NEWSPIC.load_newspic(draft), data)
+
     def test_draft_readback_forces_utf8_json(self):
         with mock.patch.object(PUBLISH, "_wx", return_value=Utf8WechatSession()):
             readback = PUBLISH._get_draft("token", "media-id")

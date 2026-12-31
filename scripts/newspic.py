@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 from gzh_theme import SECTION_THEME, apply_theme
 import newspic_events as events
 from screenshot_cards import render_cards
+from newspic_titles import headline_issues
 
 
 FORMAT_CONTRACT = "biospark-newspic-2026-09"
@@ -135,6 +136,10 @@ def validate_newspic(draft: Path, data: dict | None = None, *, require_rendered=
     title = str(data.get("title") or "").strip()
     title_count = _visible_count(title)
     _add(checks, "微信标题 12-24 字符", 12 <= title_count <= 24, f"{title_count} 字符")
+
+    problems = headline_issues(data)
+    _add(checks, "微信主标题和各页标题使用事实陈述句", not problems,
+         "；".join(detail for _, detail in problems))
 
     content = str(data.get("content") or "").strip()
     cn_count = _cn_count(content)
@@ -420,6 +425,9 @@ def build_html(draft: Path, data: dict) -> str:
 
 
 def preview_payload(data: dict) -> dict:
+    problems = headline_issues(data)
+    if problems:
+        raise NewspicError("；".join(detail for _, detail in problems))
     return {
         "articles": [{
             "article_type": "newspic",

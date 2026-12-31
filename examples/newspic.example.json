@@ -1,6 +1,6 @@
 {
   "format_contract": "biospark-newspic-2026-09",
-  "title": "真实序列数据变成搜索入口",
+  "title": "研究团队开放单细胞序列检索",
   "section": "前沿科创",
   "date": "2026-09-11",
   "source_url": "https://example.org/paper",
@@ -12,7 +12,7 @@
     {
       "role": "cover",
       "image": "images/figures/fig-1.png",
-      "headline": "真实序列数据\n变成搜索入口",
+      "headline": "研究团队开放\n单细胞序列检索",
       "kicker": "NATURE · DATA SEARCH",
       "credit": "作者 · 期刊 · Fig.1",
       "focal_point": {"x": 0.5, "y": 0.5}
@@ -21,7 +21,7 @@
       "role": "evidence",
       "image": "images/figures/fig-2.png",
       "image_fit": "contain",
-      "headline": "它索引了什么",
+      "headline": "索引覆盖公开单细胞原始数据",
       "stat": "140+ TB",
       "stat_label": "公开单细胞原始数据",
       "note": "数据覆盖多个样本与物种。",
@@ -31,7 +31,7 @@
     {
       "role": "boundary",
       "image": "images/figures/fig-3.png",
-      "headline": "更像检索层\n不是临床按钮",
+      "headline": "临床应用效果\n仍待验证",
       "claim": "能回查公共数据中的真实序列记录。",
       "limit": "没证明能直接改善诊断或患者结局。",
       "credit": "作者 · 期刊 · Fig.3",

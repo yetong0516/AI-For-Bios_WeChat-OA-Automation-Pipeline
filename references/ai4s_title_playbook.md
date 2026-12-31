@@ -8,6 +8,15 @@
 
 标题先呈现真实对象、动作和结果，再决定是否放机构、期刊或模型名。AI4S 文章不应把 architecture、benchmark、框架名当默认主角。
 
+## 微信贴图标题用陈述句
+
+选题时可以先列问题。写给读者的标题要给出有依据的答案，包括全部候选、微信主标题、封面和每一页。不要设问、反问、卖关子，也不要只删问号。先核对对象、动作和结果。证据尚不足时，写清目前验证到了哪一步。
+
+- 研究报道保留证据范围，例如“模型在模拟测试中识别出更多异常信号”。不可把模拟结果写成临床效果。
+- 访谈分清提问者和回答者，例如“丛乐认为药物研究仍需真实实验反馈”。不要把个人判断改写成公认结论。
+- 盘点交代选编对象和范围，例如“AI For Bios 精选 2026 年十期 AI4S 播客”。每个内页再概括一项具体观点。
+- 论文、节目、活动的原题和真实引语按原文保留在来源记录中，另拟陈述式编辑标题。
+
 ## 生成六条不同路径
 
 默认生成 6 条，至少覆盖 4 种公式，不允许只改两个词：
@@ -28,7 +37,7 @@
    `机构/顶刊 + AI + 普通人能懂的结果`。期刊名不能单独当结果。
 
 6. **现实检验** `reality_check`  
-   `AI 设计的 X 到底行不行？N 家机构/湿实验给出答案`
+   `研究团队在指定条件下验证了 N 个候选中的 M 个`。注明评测对象、指标和验证层级。
 
 7. **认知借壳** `cognitive_bridge`  
    `某领域的 AlphaFold / 实验室里的 Claude`。只有类比在能力、输入输出和影响范围上都成立时使用。
@@ -93,5 +102,7 @@ python3 scripts/ai4s_topic_editor.py titles state/candidates/<date>.titles.input
   --json-output state/candidates/<date>.titles.checked.json \
   --strict
 ```
+
+贴图候选输入在顶层加 `"article_type": "newspic"`。生成 `newspic.json` 后，在渲染前将上面的命令加上 `--newspic <稿件目录>/newspic.json` 再运行一次。程序检查所有候选和各页标题，并核对主标题是否与首选一致。贴图渲染与草稿预检自动使用同一套[标题规则](../scripts/newspic_titles.py)。程序只能识别常见语言模式，仍需人工逐条核对证据和措辞。
 
 用户改过首选标题时，不要只覆盖文件。把修改前后标题和理由按 `examples/ai4s_editorial_feedback.example.json` 追加到 `state/editorial_feedback.jsonl`，这正是 AI For Bios 自己的 taste 训练数据。

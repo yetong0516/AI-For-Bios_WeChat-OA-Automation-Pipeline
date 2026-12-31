@@ -451,16 +451,23 @@ def _verify_newspic_readback(readback: dict, expected: dict) -> dict:
     }
 
 
+def _prepare_newspic(draft: Path, title_override=None):
+    """Check the same title and cards that will be previewed or uploaded."""
+    data = newspic_mode.load_newspic(draft)
+    if title_override is not None:
+        data["title"] = title_override.strip()
+    return data, newspic_mode.validate_newspic(draft, data, require_rendered=True)
+
+
 def draft_push_newspic(draft: Path, title_override=None, update_media_id: str = None) -> dict:
     """创建/就地更新 newspic 草稿并回读。绝不发布。"""
-    validation = newspic_mode.validate_newspic(draft, require_rendered=True)
+    try:
+        data, validation = _prepare_newspic(draft, title_override)
+    except newspic_mode.NewspicError as exc:
+        raise WeixinError(str(exc)) from exc
     if not validation["passed"]:
-        raise WeixinError("贴图校验未通过")
-    data = newspic_mode.load_newspic(draft)
-    if title_override:
-        override_length = len(re.sub(r"\s+", "", title_override))
-        if not 12 <= override_length <= 24:
-            raise WeixinError(f"贴图 --title 需 12-24 字符，当前 {override_length}")
+        details = "；".join(c["detail"] or c["name"] for c in validation["checks"] if not c["ok"])
+        raise WeixinError(f"贴图校验未通过，{details}")
     result_path = draft / "wechat_newspic_push_result.json"
     if result_path.exists() and not update_media_id:
         try:
@@ -478,7 +485,7 @@ def draft_push_newspic(draft: Path, title_override=None, update_media_id: str = 
     creds = _load_creds()
     token = get_access_token(creds["appId"], creds["appSecret"])
     media_ids, uploads = _upload_newspic_images(token, draft, creds["appId"], data)
-    article = _newspic_article(data, media_ids, title_override)
+    article = _newspic_article(data, media_ids)
     payload_path = draft / "wechat_newspic_payload.json"
     _write_json(payload_path, {"articles": [article]})
 
@@ -761,7 +768,12 @@ def main():
         return 1
 
     if args.type == "newspic":
-        result = newspic_mode.validate_newspic(draft, require_rendered=True)
+        try:
+            data, result = _prepare_newspic(draft, args.title)
+        except newspic_mode.NewspicError as exc:
+            print(json.dumps({"passed": False, "error": str(exc)}, ensure_ascii=False)
+                  if args.json else f"贴图校验未通过，{exc}")
+            return 1
         if not result["passed"]:
             if args.json:
                 print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -770,7 +782,6 @@ def main():
             if args.draft_push or args.draft_update:
                 print("\n❌ 贴图校验未通过，已中止草稿操作。", file=sys.stderr)
             return 1
-        data = newspic_mode.load_newspic(draft)
         preview_path = draft / "newspic_preview_payload.json"
         _write_json(preview_path, newspic_mode.preview_payload(data))
         if args.draft_push or args.draft_update:

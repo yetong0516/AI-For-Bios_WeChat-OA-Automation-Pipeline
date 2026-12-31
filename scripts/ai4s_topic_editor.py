@@ -18,6 +18,12 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 
+if __package__:
+    from .newspic_titles import headline_issues, message, title_issue
+else:
+    from newspic_titles import headline_issues, message, title_issue
+
+
 DIMENSIONS: Tuple[str, ...] = (
     "concrete_result",
     "audience_theme",
@@ -297,8 +303,24 @@ def normalize_title(text: str) -> str:
     return re.sub(r"[\W_]+", "", text, flags=re.UNICODE).lower()
 
 
-def check_titles(data: Dict[str, Any]) -> Dict[str, Any]:
+def check_newspic_titles(post: Dict[str, Any], selected: Optional[str]) -> List[Dict[str, str]]:
+    title = require_text(post, "title", "newspic")
+    cards = post.get("cards")
+    if not isinstance(cards, list) or not cards or not all(isinstance(c, dict) for c in cards):
+        raise InputError("newspic.cards 必须是非空对象数组")
+    problems = []
+    if selected and title != selected.strip():
+        problems.append(issue("newspic_title_mismatch", "贴图主标题与首选标题不一致"))
+    for n, card in enumerate(cards, 1):
+        if card.get("role") != "schedule" or "headline" in card:
+            require_text(card, "headline", f"第 {n} 页标题")
+    problems.extend(issue(code, detail) for code, detail in headline_issues(post))
+    return problems
+
+
+def check_titles(data: Dict[str, Any], *, newspic: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     topic_id = require_text(data, "topic_id", "input")
+    is_newspic = newspic is not None or data.get("article_type") == "newspic"
     evidence_index, shared_issues = validate_evidence(data.get("evidence"), "input")
     titles = data.get("titles")
     if not isinstance(titles, list) or not titles:
@@ -321,6 +343,10 @@ def check_titles(data: Dict[str, Any]) -> Dict[str, Any]:
         if title.get("selected") is True:
             selected_count += 1
         length = visible_length(text)
+        if is_newspic:
+            code = title_issue(text)
+            if code:
+                title_issues.append(issue(code, message(code, f"第 {pos + 1} 个候选标题")))
         if length < 18 or length > 36:
             title_issues.append(issue("length_outside_range", f"可见字符 {length}，建议 18–36", "warning"))
         for phrase in BANNED_TITLE_PHRASES:
@@ -379,6 +405,8 @@ def check_titles(data: Dict[str, Any]) -> Dict[str, Any]:
     selected = next((item for item in results if item.get("selected") is True), None)
     if selected and not selected["pass"]:
         group_issues.append(issue("selected_title_failed", "首选标题未通过事实与表达检查"))
+    if newspic is not None:
+        group_issues.extend(check_newspic_titles(newspic, selected["text"] if selected else None))
 
     passed = not any(item["severity"] == "error" for item in group_issues)
     passed = passed and all(item["pass"] for item in results)
@@ -491,6 +519,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
 
     title_parser = subparsers.add_parser("titles", help="检查标题事实绑定、公式多样性和表达")
     title_parser.add_argument("input", type=Path)
+    title_parser.add_argument("--newspic", type=Path, help="同时检查贴图主标题与各页标题，传入 newspic.json")
     title_parser.add_argument("--json-output", type=Path)
     title_parser.add_argument("--strict", action="store_true", help="标题 QA 不通过则返回 1")
 
@@ -508,7 +537,8 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
                 args.markdown_output.parent.mkdir(parents=True, exist_ok=True)
                 args.markdown_output.write_text(rank_markdown(result), encoding="utf-8")
         elif args.command == "titles":
-            result = check_titles(data)
+            post = load_json(args.newspic) if args.newspic is not None else None
+            result = check_titles(data, newspic=post)
         else:
             result = build_feedback_record(data)
             append_feedback(result, args.ledger)
