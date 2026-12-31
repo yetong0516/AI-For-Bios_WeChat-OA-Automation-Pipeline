@@ -13,16 +13,16 @@ _QUESTION = re.compile(
 # “模型能否泛化仍待验证” states a limitation, preserving uncertainty.
 _LIMIT = re.compile(r"尚未|尚不|未能|未证实|无法确定|仍待|有待|还需验证|仍不明确")
 _TEASER = re.compile(r"(?:答案(?:来了|揭晓)|结果出人意料|一文看懂|一图读懂|点击揭晓|速看|一探究竟)$")
-# Handle the reporting lead, not factual wording such as “被认为” or “误认为”.
+# Distinguish reporting verbs from factual phrases such as “误认为” and nouns such as “假说”.
 _SPEAKER_LEAD = re.compile(
     r"^(?:[^|:，,。]{1,8}[|:])?(?:在[\u4e00-\u9fff]{2,6}看来|"
-    r"[\u4e00-\u9fffA-Za-z·.üÜ-]{1,24}(?:(?<![被误确公辨默])认为|指出|强调|(?:说|表示)[,:]))"
+    r"[\u4e00-\u9fffA-Za-z·.üÜ-]{1,24}(?:(?<![被误确公辨默])认为|指出|强调|(?:表示|(?<![假学传小解])说)[,:]))"
 )
 GUIDANCE = "请直接写事实或观点，保留证据范围和不确定性"
 
 
 def title_issue(text: str) -> str | None:
-    """Return a stable issue code for common questions or empty suspense hooks."""
+    """Flag common questions, speaker introductions and empty suspense hooks."""
     text = unicodedata.normalize("NFKC", text)
     compact = re.sub(r"[\s\u200b\ufeff]+", "", text).rstrip("。.!…’”」』")
     if _QUESTION.search(compact):
