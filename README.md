@@ -37,7 +37,7 @@ Recent production includes Claude Conjectures, Broad SCOUT, Arc Devo, Google Dee
 
 **WeChat newspic.** `newspic.json`, 3–20 ordered 1080×1440 PNGs, and concise plain-text copy. Pages follow the subject and evidence.
 
-Use declarative headlines for the post, cover, and every page. The [headline checks](scripts/newspic_titles.py) run during validation, rendering, and draft preparation. They flag common questions and teaser phrases. Editors still check the underlying evidence, attribution, and uncertainty.
+Use declarative headlines for the post, cover, and every page. The [headline checks](scripts/newspic_titles.py) run during validation, rendering, and draft preparation. They flag common questions, teaser phrases, and formulaic speaker introductions. Put names and roles in the guest line and lead with the point. Editors still check the underlying evidence, attribution, and uncertainty.
 
 <div align="center">
 <table><tr>

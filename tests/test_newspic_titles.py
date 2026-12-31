@@ -16,8 +16,22 @@ class HeadlineTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertIsNotNone(title_issue(value))
 
+    def test_interview_headings_lead_with_the_point(self):
+        for text in ("周岚认为实验需要复核", "林教授\n认为，实验需要复核",
+                     "研究者指出数据不足", "在李明看来，样本太少", "Smith 表示：证据仍有限"):
+            with self.subTest(text=text):
+                self.assertEqual(title_issue(text), "speaker_lead")
+        post = {"title": "十期访谈记录人工智能研究进展",
+                "cards": [{"guest": "周岚", "bio": "研究员", "headline": "现有实验仍需独立复核",
+                           "original_title": "周岚认为需要怎样的验证？"}]}
+        self.assertEqual(headline_issues(post), [])
+        post["cards"][0]["headline"] = "周岚认为现有实验仍需独立复核"
+        self.assertEqual(headline_issues(post)[0][0], "speaker_lead")
+
     def test_facts_attribution_and_limits_pass(self):
-        for value in ("实验组的平均用时减少了两分钟", "研究者认为模型需要实验反馈",
+        for value in ("实验组的平均用时减少了两分钟", "药物研究仍需真实实验反馈",
+                      "外部验证可能改变模型排名", "研究人员曾将噪声误认为信号",
+                      "这一变化一度被认为与年龄有关", "模型表示学习仍受数据质量限制",
                       "临床效果是否改善仍待验证", "尚未证实这种方法能否推广",
                       "药物的临床效果尚不明确", "机构公开了三组评测结果"):
             with self.subTest(value=value):

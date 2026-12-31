@@ -13,7 +13,12 @@ _QUESTION = re.compile(
 # “模型能否泛化仍待验证” states a limitation, preserving uncertainty.
 _LIMIT = re.compile(r"尚未|尚不|未能|未证实|无法确定|仍待|有待|还需验证|仍不明确")
 _TEASER = re.compile(r"(?:答案(?:来了|揭晓)|结果出人意料|一文看懂|一图读懂|点击揭晓|速看|一探究竟)$")
-GUIDANCE = "请直接陈述可核实的事实、结果或限制，个人判断需注明归属"
+# Handle the reporting lead, not factual wording such as “被认为” or “误认为”.
+_SPEAKER_LEAD = re.compile(
+    r"^(?:[^|:，,。]{1,8}[|:])?(?:在[\u4e00-\u9fff]{2,6}看来|"
+    r"[\u4e00-\u9fffA-Za-z·.üÜ-]{1,24}(?:(?<![被误确公辨默])认为|指出|强调|(?:说|表示)[,:]))"
+)
+GUIDANCE = "请直接写事实或观点，保留证据范围和不确定性"
 
 
 def title_issue(text: str) -> str | None:
@@ -24,12 +29,16 @@ def title_issue(text: str) -> str | None:
         return "question_title"
     if re.search(r"能否|是否|可否", compact) and not _LIMIT.search(compact):
         return "question_title"
+    if _SPEAKER_LEAD.match(compact):
+        return "speaker_lead"
     if _TEASER.search(compact):
         return "teaser_title"
     return None
 
 
 def message(code: str, label: str) -> str:
+    if code == "speaker_lead":
+        return f"{label}使用转述式开头，姓名和职务放在嘉宾栏，{GUIDANCE}"
     reason = "含问句" if code == "question_title" else "只留悬念"
     return f"{label}{reason}，{GUIDANCE}"
 
